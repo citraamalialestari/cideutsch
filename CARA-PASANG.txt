@@ -1,0 +1,49 @@
+DEUTSCH A1–B1 · CARA MEMASANG DI IPHONE (lewat Netlify Drop)
+================================================================
+
+ISI PAKET
+  index.html          aplikasi utama (ikon sudah ditanam di dalamnya)
+  aussprache.html     Aussprache Lab (60 kata sulit)
+  app.js, suara.js    logika aplikasi dan suara Jerman
+  data-*.js           materi, kosakata, dan bank soal
+  sw.js               supaya aplikasi bisa dipakai offline
+  manifest.webmanifest, icons/   ikon dan pengaturan layar penuh
+
+LANGKAH 1 · Unggah ke Netlify (paling mudah dari laptop/PC)
+  1. Ekstrak (unzip) file ZIP ini. Kamu akan mendapat folder "deutsch-app"
+     yang berisi index.html.
+  2. Buka https://app.netlify.com/drop di browser laptop.
+  3. Seret (drag) folder "deutsch-app" ke kotak Drop.
+     (Netlify juga menerima ZIP, tapi dokumentasinya menyarankan folder hasil unzip.)
+  4. Tunggu beberapa detik. Kamu mendapat alamat seperti
+     https://nama-acak-123.netlify.app
+  5. Daftar/masuk akun Netlify gratis dan klaim situsnya, supaya situs
+     tidak hilang dan alamatnya bisa kamu ganti lewat pengaturan proyek di Netlify.
+
+LANGKAH 2 · Pasang di iPhone (Safari, iOS 18)
+  1. Buka alamat netlify.app tadi di SAFARI (bukan Chrome).
+  2. Tunggu sampai layar pembuka maskot muncul, lalu tekan "Los geht's!".
+  3. Tekan tombol Bagikan (kotak dengan panah ke atas).
+  4. Pilih "Tambahkan ke Layar Utama" › nama "DEUTSCH" › Tambah.
+  5. Buka aplikasi dari ikon di Layar Utama. Aplikasi tampil layar penuh.
+  6. Buka sekali saat online (dan klik beberapa tab). Setelah itu bisa offline.
+
+LANGKAH 3 · Suara Jerman yang bagus
+  1. Pengaturan iPhone › Aksesibilitas › Konten Lisan › Suara › Jerman.
+  2. Unduh "Anna" versi Ditingkatkan/Premium (atau Helena/Markus).
+  3. Di aplikasi: tombol roda gigi › Suara Jerman › pilih Anna › Tes suara.
+  4. Tidak ada suara? Matikan mode senyap dan naikkan volume.
+  Aplikasi otomatis menyembunyikan suara "novelty" iOS (Grandma, Rocko, dll.).
+
+MEMPERBARUI APLIKASI
+  Netlify › proyekmu › Deploys › seret folder baru ke kotak "Drag and drop".
+  Di iPhone, tutup lalu buka aplikasi 1–2 kali agar versi baru termuat.
+
+CATATAN
+  - Progres (hari beruntun, soal yang sudah dikerjakan, rencana, draf tulisan)
+    tersimpan di iPhone ini saja. Menghapus ikon dari Layar Utama juga
+    menghapus progres.
+  - Cara baca adalah perkiraan bunyi untuk lidah Indonesia; cocokkan dengan
+    suara Jerman di aplikasi.
+  - Format ujian diambil dari situs Goethe-Institut; cek lagi sebelum
+    mendaftar ujian, karena bisa berubah.
