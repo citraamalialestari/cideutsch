@@ -1,17 +1,19 @@
-/* Service worker: simpan semua file agar bisa dipakai offline */
-const CACHE = "deutsch-v2";
-const FILES = ["./","./index.html","./aussprache.html","./app.js","./suara.js","./data-grammar.js","./data-vocab.js","./data-bank.js","./data-misc.js","./data-lab.js","./manifest.webmanifest","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png"];
+/* Deutsch Cifocus · service worker. Hanya menghapus cache berawalan dcf- dan cache lama aplikasi Jerman ini (deutsch-v1, deutsch-v2). */
+const CACHE = "dcf-v1";
+const OLD = ["deutsch-v1", "deutsch-v2"];
+const FILES = ["./","./app.css","./arena.js","./aussprache.html","./bank.js","./boot.js","./core.js","./data-a1.js","./data-aus.js","./data-sima1.js","./data-story.js","./data-ta1.js","./data-ui.js","./data-ui2.js","./data-wa1.js","./fritzi.js","./icon-180.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./index.html","./manifest.webmanifest","./pages.js","./pages2.js","./sim.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith("dcf-") && k !== CACHE) || OLD.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request, {ignoreSearch: true}).then(hit => {
-      const net = fetch(e.request).then(res => {
-        if (res && res.ok && new URL(e.request.url).origin === location.origin) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-        return res;
-      }).catch(() => hit || (e.request.mode === "navigate" ? caches.match("./index.html") : undefined));
-      return hit || net;
-    })
-  );
+  const req = e.request; if (req.method !== "GET") return;
+  const url = new URL(req.url); if (url.origin !== location.origin) return;
+  const scope = new URL(self.registration.scope); if (!url.pathname.startsWith(scope.pathname)) return;
+  e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }).then(hit => {
+    const net = fetch(req).then(res => { if (res && res.ok && res.type === "basic") c.put(req, res.clone()); return res; })
+      .catch(() => hit || (req.mode === "navigate" ? c.match("./index.html") : Response.error()));
+    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+    return net;
+  })));
 });

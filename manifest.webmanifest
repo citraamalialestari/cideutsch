@@ -1,17 +1,17 @@
 {
-  "name": "Deutsch A1–B1 · Goethe Prep",
-  "short_name": "DEUTSCH",
-  "description": "Belajar bahasa Jerman A1 sampai B1 untuk persiapan ujian Goethe-Zertifikat.",
+  "name": "Deutsch Cifocus",
+  "short_name": "Cifocus",
+  "description": "Belajar bahasa Jerman A1 bersama Fritzi si tupai.",
   "lang": "id",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fff6f2",
-  "theme_color": "#ffe3ec",
+  "background_color": "#f7efe2",
+  "theme_color": "#f7efe2",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any"}
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
