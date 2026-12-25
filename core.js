@@ -65,6 +65,8 @@ const ICO = {
 const say = (t, v = '') => `<span class="says"><button class="sb" data-say="${esc(strip(t))}" data-v="${v}" aria-label="${esc(T('play'))}">${ICO.vol}</button><button class="sb slow" data-say="${esc(strip(t))}" data-v="${v}" data-slow="1" aria-label="${esc(T('slow'))}">${ICO.turtle}</button></span>`;
 const say1 = (t, v = '') => `<button class="sb" data-say="${esc(strip(t))}" data-v="${v}" aria-label="${esc(T('play'))}">${ICO.vol}</button>`;
 /* Hilfe: tertutup, hanya dibuka bila diketuk */
+/* teks bantuan sesuai bahasa menu: id = asli, bahasa lain = file data-hilfe-xx (cadangan English) */
+const HX = (kind, key, idText) => { if (CFG.lang === 'id') return idText; const H = D['hilfe-' + CFG.lang] || D['hilfe-en']; return (H && H[kind] && H[kind][key]) || idText };
 const hilfe = txt => (!CFG.hilfe || !txt || document.body.classList.contains('exam')) ? '' : `<details class="hilfe"><summary>${ICO.help}<span>Hilfe</span></summary><div class="hb" dir="ltr">${col(txt)}</div></details>`;
 
 /* ---------- data dimuat saat dibutuhkan ---------- */

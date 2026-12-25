@@ -58,7 +58,7 @@ const SECR = [
   },
   (box, P, S, save) => { /* Sprechen */
     const r = (k, max) => `<div class="row" style="align-items:center;margin-top:8px"><small class="grow">${esc(T('selfrate'))}</small>${Array.from({ length: max + 1 }, (_, i) => `<button class="chip" data-sr="${k}" data-v="${i}" aria-pressed="${S.sp[k] === i}">${i}</button>`).join('')}</div>`;
-    box.innerHTML = `<p class="small muted">Prüfung in der Gruppe. Hier üben Sie allein: sprechen, aufnehmen, dann selbst bewerten.</p>
+    box.innerHTML = `<p class="small muted" dir="auto" lang="${CFG.lang}">${esc(T('simself'))}</p>
      <h2>Teil 1</h2><div class="card"><b>Stellen Sie sich vor.</b><div class="chips" style="flex-wrap:wrap">${['Name?', 'Alter?', 'Land?', 'Wohnort?', 'Sprachen?', 'Beruf?', 'Hobby?'].map(x => `<span class="chip">${x}</span>`).join('')}</div><p class="small">+ Buchstabieren · Telefonnummer</p><div data-rc="1"></div>${r('t1', 3)}</div>
      <h2>Teil 2</h2><div class="card"><b>Thema: ${esc(P.P.t2.theme)}</b><p class="small">Fragen Sie und antworten Sie. Wörter:</p><div class="chips" style="flex-wrap:wrap">${P.P.t2.words.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div><div data-rc="2"></div>${r('t2', 6)}</div>
      <h2>Teil 3</h2><div class="card"><b>Bitten formulieren:</b><div class="chips" style="flex-wrap:wrap">${P.P.t3.map(x => `<span class="chip">${esc(x[0])}</span>`).join('')}</div><div data-rc="3"></div>${r('t3', 6)}</div>`;
@@ -83,7 +83,7 @@ function simScore(P, S) {
 function simResult(m, P, S, r) {
   const pass = r.total >= 60;
   m.innerHTML = topbar(P.t, '#/sim') + `<div class="wrap" dir="ltr"><div class="head2" style="background:var(${pass ? '--mossL' : '--honeyL'})">${scene(pass ? 'pokal' : 'sprossling', 80)}<div><h1>${r.total}/100</h1><p>${esc(T('estimate'))} · ${esc(pass ? T('likely') : T('notyet'))}</p></div></div>
-   <div class="card">${Object.entries(r.sec).map(([k, v]) => `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span lang="de">${k}</span><b>${v}/25</b></div>${bar(v, 25, v >= 15 ? '' : 'var(--rust)')}</div>`).join('')}<p class="small muted">Schreiben Teil 2 = automatische Schätzung (Länge, Anrede, Gruß). Sprechen = Selbstbewertung. ${esc(T('notofficial'))}</p></div>
+   <div class="card">${Object.entries(r.sec).map(([k, v]) => `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span lang="de">${k}</span><b>${v}/25</b></div>${bar(v, 25, v >= 15 ? '' : 'var(--rust)')}</div>`).join('')}<p class="small muted" dir="auto" lang="${CFG.lang}">${esc(T('simnote'))} ${esc(T('notofficial'))}</p></div>
    ${S.w2 && S.w2.trim() ? `<button class="btn honey wide" data-cp>${esc(T('copyprompt'))}</button>` : ''}
    <h2>${esc(T('torepeat'))}</h2><div lang="de">${r.det.filter(d => !d.ok).map(d => `<div class="card" style="padding:12px"><small class="muted">${esc(d.s)}</small><div><b>${esc(d.q)}</b></div><div class="small">✓ ${esc(d.a)}</div>${d.ev ? `<div class="text small" style="margin-top:6px">${d.src ? esc(d.src).replace(esc(d.ev), '<mark>' + esc(d.ev) + '</mark>') : '<mark>' + esc(d.ev) + '</mark>'}</div>` : ''}</div>`).join('') || `<p>✓</p>`}</div>
    <div class="row"><a class="btn alt" href="#/sim">${esc(T('sim'))}</a><a class="btn" href="#/pruef">${esc(T('pruef'))}</a></div></div>`;

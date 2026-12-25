@@ -19,45 +19,45 @@ function buildBank() {
   const W = words(), nouns = W.filter(x => x.typ === 'n' && x.art !== 'pl'), verbs = W.filter(x => x.typ === 'v'), adjs = W.filter(x => x.typ === 'a');
   const seenN = new Set();
   for (const x of nouns) { if (seenN.has(x.w)) continue; seenN.add(x.w);
-    add({ id: 'ar:' + x.w, kind: 'art', type: 'artikel', skill: 'wortschatz', topic: x.th, lv: 'A1', q: `<span class="big">___ ${esc(x.w)}</span>`, o: ['der', 'die', 'das'], a: ['der', 'die', 'das'].indexOf(x.art), ans: nounFull(x), ex: `${nounHTML(x)} · Plural: ${plHTML(x)}`, h: x.id_, say: nounFull(x) });
-    if (x.pl && x.pl !== '—' && x.pl !== x.w + '') { const f = shuffle(fakePlurals(x)).filter(p => p !== x.pl).slice(0, 2); if (f.length === 2) add({ id: 'pl:' + x.w, kind: 'mc', type: 'plural', skill: 'wortschatz', topic: x.th, lv: 'A1', q: `Plural: ${nounHTML(x)} → die ___`, o: [x.pl, ...f], a: 0, ans: 'die ' + x.pl, ex: `${nounHTML(x)} → ${plHTML(x)}`, h: x.id_, say: 'die ' + x.pl }) }
+    add({ id: 'ar:' + x.w, kind: 'art', type: 'artikel', skill: 'wortschatz', topic: x.th, lv: 'A1', q: `<span class="big">___ ${esc(x.w)}</span>`, o: ['der', 'die', 'das'], a: ['der', 'die', 'das'].indexOf(x.art), ans: nounFull(x), ex: `${nounHTML(x)} · Plural: ${plHTML(x)}`, h: x.id_, hk: ['w', x.w], say: nounFull(x) });
+    if (x.pl && x.pl !== '—' && x.pl !== x.w + '') { const f = shuffle(fakePlurals(x)).filter(p => p !== x.pl).slice(0, 2); if (f.length === 2) add({ id: 'pl:' + x.w, kind: 'mc', type: 'plural', skill: 'wortschatz', topic: x.th, lv: 'A1', q: `Plural: ${nounHTML(x)} → die ___`, o: [x.pl, ...f], a: 0, ans: 'die ' + x.pl, ex: `${nounHTML(x)} → ${plHTML(x)}`, h: x.id_, hk: ['w', x.w], say: 'die ' + x.pl }) }
   }
   const seenV = new Set();
   for (const x of verbs) { if (seenV.has(x.w)) continue; seenV.add(x.w); const inf = x.w, stem = inf.replace(/e?n$/, '');
     const sep = x.er.includes(' ') ? x.er.split(' ') : null;
     const wr = sep ? [sep[1] + sep[0], inf, stem.replace(sep[1], '') + 't ' + sep[1]] : [stem + 't', stem + 'et', stem + 'st', inf];
     const opts = [x.er, ...shuffle([...new Set(wr)].filter(o => o !== x.er && !/(.)\1\1/.test(o))).slice(0, 2)];
-    if (opts.length === 3) add({ id: 'vb:' + inf, kind: 'mc', type: 'verb', skill: 'grammatik', topic: 'verben', lv: 'A1', q: `er / sie / es ___ <span class="muted">(${esc(inf)})</span>`, o: opts, a: 0, ans: 'er ' + x.er, ex: `${esc(inf)} → er/sie/es **${esc(x.er)}**`, h: x.id_, say: 'er ' + x.er });
+    if (opts.length === 3) add({ id: 'vb:' + inf, kind: 'mc', type: 'verb', skill: 'grammatik', topic: 'verben', lv: 'A1', q: `er / sie / es ___ <span class="muted">(${esc(inf)})</span>`, o: opts, a: 0, ans: 'er ' + x.er, ex: `${esc(inf)} → er/sie/es **${esc(x.er)}**`, h: x.id_, hk: ['w', x.w], say: 'er ' + x.er });
     const p = x.pf.split(' '), aux = p[0], rest = p.slice(1).join(' '), oth = aux === 'hat' ? 'ist' : 'hat', part = p[p.length - 1], pre = p.slice(1, -1).join(' ');
     let fake = 'ge' + stem.replace(/^(sich )/, '') + (/t$/.test(part) ? 'en' : 't'); if (fake === part) fake = 'ge' + stem + 'et';
     const fr = (pre ? pre + ' ' : '') + fake;
     const po = [...new Set([x.pf, oth + ' ' + rest, aux + ' ' + fr, oth + ' ' + fr])];
-    if (po.length === 4) add({ id: 'pf:' + inf, kind: 'mc', type: 'perfekt', skill: 'grammatik', topic: 'verben', lv: 'A1', q: `Perfekt: <b>${esc(inf)}</b> → er ___`, o: po, a: 0, ans: x.pf, ex: `${esc(inf)} → er **${esc(x.pf)}**`, h: x.id_, say: 'er ' + x.pf });
+    if (po.length === 4) add({ id: 'pf:' + inf, kind: 'mc', type: 'perfekt', skill: 'grammatik', topic: 'verben', lv: 'A1', q: `Perfekt: <b>${esc(inf)}</b> → er ___`, o: po, a: 0, ans: x.pf, ex: `${esc(inf)} → er **${esc(x.pf)}**`, h: x.id_, hk: ['w', x.w], say: 'er ' + x.pf });
   }
   /* lawan kata: hindari pengecoh yang juga lawan kata */
   const anti = {}; for (const x of adjs) if (x.par.startsWith('≠')) { const y = x.par.slice(1); (anti[x.w] = anti[x.w] || new Set()).add(y); (anti[y] = anti[y] || new Set()).add(x.w) }
   for (const x of adjs) { if (!x.par.startsWith('≠')) continue; const y = x.par.slice(1); if (!adjs.find(a => a.w === y)) continue; const bad = anti[x.w] || new Set();
     const d = shuffle(adjs.filter(a => a.w !== x.w && !bad.has(a.w) && a.w !== y && !(anti[a.w] || new Set()).has(x.w))).slice(0, 2).map(a => a.w);
-    add({ id: 'gg:' + x.w, kind: 'mc', type: 'wort', skill: 'wortschatz', topic: x.th, lv: 'A1', q: `Das Gegenteil von <b>${esc(x.w)}</b>?`, o: [y, ...d], a: 0, ans: y, ex: `${esc(x.w)} ≠ **${esc(y)}** · ${esc(x.ex)}`, h: x.id_ + ' ≠ ' + y, say: x.w + ', ' + y });
+    add({ id: 'gg:' + x.w, kind: 'mc', type: 'wort', skill: 'wortschatz', topic: x.th, lv: 'A1', q: `Das Gegenteil von <b>${esc(x.w)}</b>?`, o: [y, ...d], a: 0, ans: y, ex: `${esc(x.w)} ≠ **${esc(y)}** · ${esc(x.ex)}`, h: x.id_ + ' ≠ ' + y, hk: ['w', x.w, ' ≠ ' + y], say: x.w + ', ' + y });
   }
   /* Hörwort: dengar kata, pilih yang benar */
   const allW = W.filter((x, i, a) => a.findIndex(z => z.w === x.w) === i);
   for (const x of allW) { const lab = x.typ === 'n' ? nounFull(x) : x.w; const sim = shuffle(allW.filter(z => z.w !== x.w && z.typ === x.typ && (z.w[0] === x.w[0] || Math.abs(z.w.length - x.w.length) < 2))).slice(0, 3).map(z => z.typ === 'n' ? nounFull(z) : z.w);
-    if (sim.length === 3) add({ id: 'hw:' + x.w, kind: 'mc', type: 'wort', skill: 'hoeren', topic: x.th, lv: 'A1', q: 'Welches Wort hörst du?', o: [lab, ...sim], a: 0, ans: lab, ex: `${x.typ === 'n' ? nounHTML(x) : '<b>' + esc(x.w) + '</b>'} · ${esc(x.ex)}`, h: x.id_, say: lab, auto: 1 });
+    if (sim.length === 3) add({ id: 'hw:' + x.w, kind: 'mc', type: 'wort', skill: 'hoeren', topic: x.th, lv: 'A1', q: 'Welches Wort hörst du?', o: [lab, ...sim], a: 0, ans: lab, ex: `${x.typ === 'n' ? nounHTML(x) : '<b>' + esc(x.w) + '</b>'} · ${esc(x.ex)}`, h: x.id_, hk: ['w', x.w], say: lab, auto: 1 });
   }
   /* Lückensatz ketik dengan huruf pertama */
   for (const x of allW) { if (x.typ === 'v') continue; const re = new RegExp('(^|[^A-Za-zÄÖÜäöüß])(' + x.w.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&') + ')(?=[^A-Za-zÄÖÜäöüß]|$)'); const m = x.ex.match(re); if (!m || x.w.length < 3) continue;
     const gap = x.ex.replace(re, (_, a) => a + x.w[0] + '_'.repeat(Math.max(2, x.w.length - 1)));
-    add({ id: 'lk:' + x.w, kind: 'ty', type: 'wort', skill: 'wortschatz', topic: x.th, lv: 'A1', q: esc(gap), a: [x.w], ans: x.w, ex: esc(x.ex), h: x.id_, say: x.ex });
+    add({ id: 'lk:' + x.w, kind: 'ty', type: 'wort', skill: 'wortschatz', topic: x.th, lv: 'A1', q: esc(gap), a: [x.w], ans: x.w, ex: esc(x.ex), h: x.id_, hk: ['w', x.w], say: x.ex });
   }
   /* Satzbau & Diktat dari contoh kalimat */
   for (const x of allW) { const t = x.ex.replace(/[.!?]$/, '').split(' '); if (t.length < 3 || t.length > 7 || /[,:;–]/.test(x.ex)) continue;
-    add({ id: 'sb:' + x.w, kind: 'ord', type: 'satz', skill: 'satzbau', topic: x.th, lv: 'A1', q: 'Bau den Satz:', words: t, a: x.ex, ans: x.ex, ex: esc(x.ex), h: x.id_, say: x.ex });
+    add({ id: 'sb:' + x.w, kind: 'ord', type: 'satz', skill: 'satzbau', topic: x.th, lv: 'A1', q: 'Bau den Satz:', words: t, a: x.ex, ans: x.ex, ex: esc(x.ex), h: x.id_, hk: ['w', x.w], say: x.ex });
     add({ id: 'dk:' + x.w, kind: 'dik', type: 'diktat', skill: 'hoeren', topic: x.th, lv: 'A1', q: 'Hör zu und schreib den Satz.', a: [x.ex], ans: x.ex, ex: esc(x.ex), say: x.ex, auto: 1 });
   }
   /* soal dari materi */
   const lessonQs = (L, type, skill) => L.forEach(l => { (l.ueb || []).forEach((u, i) => add(normLessonQ(u, l, i, type, skill)));
-    (l.fehler || []).forEach((f, i) => { if (!/→/.test(f[0]) && f[1] !== 'richtig!' && type === 'gramm' && !/[„=]/.test(f[0] + f[1])) add({ id: l.id + '-f' + i, kind: 'mc', type: 'fehler', skill: 'grammatik', topic: l.topic || 'aussprache', lv: l.lv || 'A1', q: 'Welche Form ist richtig?', o: [f[1], f[0]], a: 0, ans: f[1], ex: col(f[2]), h: l.hilfe, say: /[a-z]/.test(f[1]) && !/[=„]/.test(f[1]) ? f[1] : '' }) }) });
+    (l.fehler || []).forEach((f, i) => { if (!/→/.test(f[0]) && f[1] !== 'richtig!' && type === 'gramm' && !/[„=]/.test(f[0] + f[1])) add({ id: l.id + '-f' + i, kind: 'mc', type: 'fehler', skill: 'grammatik', topic: l.topic || 'aussprache', lv: l.lv || 'A1', q: 'Welche Form ist richtig?', o: [f[1], f[0]], a: 0, ans: f[1], ex: col(f[2]), h: l.hilfe, hk: ['l', l.id], say: /[a-z]/.test(f[1]) && !/[=„]/.test(f[1]) ? f[1] : '' }) }) });
   if (D.aus) lessonQs(D.aus.map(l => ({ ...l, lv: 'A1', topic: 'aussprache' })), 'aus', 'aussprache');
   if (D.a1) lessonQs(D.a1.map(l => ({ ...l, lv: 'A1' })), 'gramm', 'grammatik');
   /* teks Lesen & Hören */
@@ -66,7 +66,7 @@ function buildBank() {
   BANK = B; return B
 }
 function normLessonQ(u, l, i, type, skill) {
-  const id = l.id + '-' + i, base = { id, type: u.k === 'hw' ? 'aus' : type, skill: u.k === 'hw' && skill !== 'aussprache' ? 'hoeren' : skill, topic: l.topic || 'aussprache', lv: l.lv || 'A1', h: l.hilfe, ex: col(u.ex || ''), ttl: l.t };
+  const id = l.id + '-' + i, base = { id, type: u.k === 'hw' ? 'aus' : type, skill: u.k === 'hw' && skill !== 'aussprache' ? 'hoeren' : skill, topic: l.topic || 'aussprache', lv: l.lv || 'A1', h: l.hilfe, hk: ['l', l.id], ex: col(u.ex || ''), ttl: l.t };
   if (u.k === 'mc') return { ...base, kind: 'mc', q: col(u.q), o: u.o, a: u.a, ans: u.o[u.a], say: /___/.test(u.q) ? strip(u.q).replace('___', u.o[u.a]).replace(/\(.*?\)/g, '') : '' };
   if (u.k === 'hw') return { ...base, kind: 'mc', q: col(u.q), o: u.o, a: u.a, ans: u.o[u.a], say: u.say, auto: 1 };
   if (u.k === 'ty') return { ...base, kind: 'ty', q: col(u.q), a: u.a, ans: u.a[0] };
@@ -118,7 +118,7 @@ function renderQ(q, box, { onAnswer, exam = false } = {}) {
   else if (opts) html += `<div class="opts">${opts.map((o, i) => `<button class="opt" data-o="${i}">${esc(o)}</button>`).join('')}</div>`;
   if (q.kind === 'ty' || q.kind === 'dik') html += `<div class="typer">${umlBar()}<div class="row"><input class="ty grow" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="${esc(T('answer'))}"><button class="btn" data-check>${esc(T('check'))}</button></div></div>`;
   if (q.kind === 'ord') { const first = q.words[0], rest = shuffle(q.words.slice(1)); html += `<div class="tiles" data-ans><span class="tile" style="pointer-events:none;opacity:.9">${esc(first)}</span></div><div class="tiles" data-pool style="border-style:solid">${rest.map((w, i) => `<button class="tile" data-t="${i}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn alt sm" data-undo>↶</button><button class="btn" data-check>${esc(T('check'))}</button></div>` }
-  if (!exam) html += hilfe(q.h);
+  if (!exam) html += hilfe(q.hk ? HX(q.hk[0], q.hk[1], q.h) + (q.hk[2] && CFG.lang !== 'id' ? q.hk[2] : '') : q.h);
   html += `<div data-fb></div>`;
   card.innerHTML = html;
   if (q.script) $$('[data-play]', card).forEach(b => b.onclick = () => speak(script(q.script, q.cast), { slow: !!b.dataset.slow }));
