@@ -31,10 +31,11 @@ const rawGet = k => { try { return localStorage.getItem(k) } catch (e) { return 
 })();
 
 const CFG = Object.assign({ name: '', ava: 'fritzi', photo: '', target: 'A1', exam: '', xpGoal: 50, lang: 'id', theme: 'auto', vf: '', vm: '', accent: 'de-DE', rate: 1, slowRate: .62, slowDefault: false, hilfe: true, sfx: true, wald: false }, LS.get('cfg', {}));
+if (!['A1', 'A2', 'B1'].includes(CFG.lv)) CFG.lv = 'A1';
 const saveCfg = () => LS.set('cfg', CFG);
 const LANGS = { id: 'Bahasa Indonesia', en: 'English', de: 'Deutsch', ms: 'Bahasa Melayu', es: 'Español', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', tr: 'Türkçe', ru: 'Русский', ar: 'العربية', hi: 'हिन्दी', th: 'ไทย', vi: 'Tiếng Việt', zh: '中文', ja: '日本語', ko: '한국어' };
 if (!LANGS[CFG.lang]) CFG.lang = 'id';
-/* teks menu: data-ui.js. Materi selalu bahasa Jerman. */
+/* teks menu: data-ui*.js. Soal, teks, contoh, cerita selalu bahasa Jerman; petunjuk & penjelasan ikut bahasa menu. */
 function T(k, ...a) { const U = window.UI || {}; let s = (U[CFG.lang] && U[CFG.lang][k]) ?? (U.en && U.en[k]) ?? (U.id && U.id[k]) ?? k; if (Array.isArray(s)) s = pick(s); return String(s).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '') }
 function applyLang() { const h = document.documentElement; h.lang = CFG.lang; h.dir = CFG.lang === 'ar' ? 'rtl' : 'ltr' }
 
@@ -64,17 +65,61 @@ const ICO = {
 /* tombol suara normal + pelan */
 const say = (t, v = '') => `<span class="says"><button class="sb" data-say="${esc(strip(t))}" data-v="${v}" aria-label="${esc(T('play'))}">${ICO.vol}</button><button class="sb slow" data-say="${esc(strip(t))}" data-v="${v}" data-slow="1" aria-label="${esc(T('slow'))}">${ICO.turtle}</button></span>`;
 const say1 = (t, v = '') => `<button class="sb" data-say="${esc(strip(t))}" data-v="${v}" aria-label="${esc(T('play'))}">${ICO.vol}</button>`;
-/* Hilfe: tertutup, hanya dibuka bila diketuk */
 /* teks bantuan sesuai bahasa menu: id = asli, bahasa lain = file data-hilfe-xx (cadangan English) */
 const HX = (kind, key, idText) => { if (CFG.lang === 'id') return idText; const H = D['hilfe-' + CFG.lang] || D['hilfe-en']; return (H && H[kind] && H[kind][key]) || idText };
 /* terjemahan sub/catatan/alasan materi (D.tr); menu Deutsch memakai teks asli */
 const TRL = (id, k, i, orig) => { if (CFG.lang === 'de' || !D.tr) return orig; const t = (D.tr[CFG.lang] || D.tr.en)[id]; if (!t) return orig; const v = k === 's' ? t[0] : (t[k === 'n' ? 1 : 2] || [])[i]; return v || orig };
-const hilfe = txt => (!CFG.hilfe || !txt || document.body.classList.contains('exam')) ? '' : `<details class="hilfe"><summary>${ICO.help}<span>Hilfe</span></summary><div class="hb" dir="ltr">${col(txt)}</div></details>`;
+const hilfe = txt => (!CFG.hilfe || !txt || document.body.classList.contains('exam')) ? '' : `<div class="hilfe" dir="auto" lang="${CFG.lang}">${ICO.help}<div class="hb">${col(txt)}</div></div>`;
+/* X: terjemahan petunjuk/keterangan Jerman ke bahasa menu (data-x.js). Kosong bila menu Deutsch atau tidak ada di kamus. */
+const LX = () => CFG.lang === 'id' ? 0 : 1;
+const X = s => { if (CFG.lang === 'de' || !D.x) return ''; const v = D.x[strip(s).trim()]; return v ? v[LX()] : '' };
+/* TX2: teks Jerman lama yang harus tampil langsung dalam bahasa menu; XS: Jerman + terjemahan kecil di bawahnya */
+const XO = s => X(s) || s;
+const XS = s => { const t = X(s); return t && t.toLowerCase() !== strip(s).trim().toLowerCase() ? `<small class="tx" dir="auto" lang="${CFG.lang}">${esc(t)}</small>` : '' };
+const L2 = (id, en) => CFG.lang === 'id' ? id : en;
 
 /* ---------- data dimuat saat dibutuhkan ---------- */
 const loading = {};
-const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=5'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
+const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=6'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
 const need = (...ns) => Promise.all(ns.map(need1));
+
+/* ---------- pembaca format data (dipakai data-m1, a2, b1, wa2, wb1, ta2, story2, sima2, simb1) ---------- */
+window.PM=function(s){const o={};let c=null;for(const ln of s.split('\n')){if(!ln)continue;if(ln[0]==='#'){c=o[ln.slice(1).trim()]={id:{},en:{}};continue}const L=ln[0]==='i'?c.id:c.en,k=ln[1],v=ln.slice(3);if(k==='4'){L.u={};v.split(' ¦ ').forEach(p=>{const i=p.indexOf('=');L.u[+p.slice(0,i)]=p.slice(i+1)})}else if(k==='1')L.e=v;else if(k==='0')L.sub=v;else L[{2:'s',3:'b',5:'n',6:'f'}[k]]=v.split(' ¦ ')}return o};
+window.PL=function(lv,s){const out=[];let l=null;for(const ln of s.split('\n')){if(!ln)continue;const k=ln.slice(0,2),v=ln.slice(3);
+ if(ln[0]==='#'){const [id,t,topic,c]=ln.slice(1).split('|');l={id,lv,t,topic,c,tr:{id:{},en:{}},ueb:[]};out.push(l);continue}
+ if(ln[0]==='U'){const p=ln.split('|');const [,kind,q,a,i,e]=kind0(p);const n=l.ueb.length;l.tr.id.u=l.tr.id.u||{};l.tr.en.u=l.tr.en.u||{};
+  if(kind==='o'){l.ueb.push({k:'ord',w:q.replace(/[.!?]$/,'').split(' '),a:q,ex:''});l.tr.id.u[n]=a||'';l.tr.en.u[n]=i||a||''}
+  else{const o=a.split('/');l.ueb.push(kind==='m'?{k:'mc',q,o,a:0,ex:''}:{k:'ty',q,a:o,ex:''});l.tr.id.u[n]=i||'';l.tr.en.u[n]=e||i||''}continue}
+ if(ln[0]==='B'){l.bsp=ln.slice(2).split(' ¦ ').map(x=>[x]);continue}
+ if(ln[0]==='F'){l.fehler=ln.slice(2).split(' ¦ ').map(x=>x.split('>'));continue}
+ if(ln[0]==='T'){l.tab=ln.slice(2).split(' ¦ ').map(r=>r.split(';'));continue}
+ if(ln[0]==='K'){l.sk=ln.slice(2).split(' ¦ ').map(x=>{const j=x.lastIndexOf(':');return [x.slice(0,j),x.slice(j+1)]});continue}
+ const L=ln[0]==='i'?l.tr.id:l.tr.en,m=ln[1];if(m==='0')L.sub=v;else if(m==='1')L.e=v;else L[{2:'s',3:'b',6:'f'}[m]]=v.split(' ¦ ')}
+ function kind0(p){return [p[0],p[1],p[2],p[3],p[4],p[5]]} return out};
+window.PW=function(lv,o){const r={};for(const k in o){r[k]={w:o[k].split('\n').map(l=>{const f=l.split('|');if(l[0]==='*')return ['v',f[0].slice(1),f[1],f[2],f[3],f[4],f[5],f[6]];if(l[0]==='-')return ['a',f[0].slice(1),'','',f[1],f[2],f[3],f[4]];const i=l.indexOf(' ');return ['n',l.slice(0,i),f[0].slice(i+1),f[1],f[2],f[3],f[4],f[5]]})}}return r};
+window.CS=s=>{const o={};(s||'').split(';').filter(Boolean).forEach(x=>{const p=x.split(':');o[p[0]]=[p[1],+p[2]]});return o};
+window.TX=function(s){const out=[];let t=null;for(const ln of s.split('\n')){if(ln[0]==='#'){const p=ln.slice(1).split('|');t={id:p[0],lv:p[0].slice(0,2).toUpperCase(),t:p[1],typ:p[2],qs:[],x:''};if(p[3]){t.cast=CS(p[3]);t.h=1}out.push(t);continue}if(!t||!ln)continue;if(ln[0]==='?'){const p=ln.split('|');t.qs.push(p[0]==='?m'?{k:'mc',q:p[1],o:p[2].split(' / '),a:0,ev:p[3]}:{k:'rf',q:p[1],a:p[2]==='1',ev:p[3]});continue}t.x+=(t.x?'\n':'')+ln}
+ out.forEach(t=>{if(t.h)t.s=t.x});return {lesen:out.filter(t=>!t.h),hoeren:out.filter(t=>t.h)}};
+window.ST2=function(s){const out=[];let c=null;for(const ln of s.split('\n')){if(!ln)continue;const p=ln.split('|');if(ln[0]==='#'){c={id:+p[0].slice(1),lv:p[1],t:p[2],sub:p[3],bg:p[4],cast:CS(p[5]),steps:[]};out.push(c);continue}if(p[0]==='n')c.steps.push({n:p[2],fz:p[1]});else if(p[0]==='s')c.steps.push({s:p[1],fz:p[2],t:p[3]});else c.steps.push({q:p[1],o:p[2].split(' / '),a:0,ex:''})}return out};
+window.SIMP=function(lv,s){const out=[];let P=null,p=null,b=null;const nb=()=>{b={x:'',it:[]};p.bl.push(b)};
+for(const ln of s.split('\n')){if(!ln)continue;const c=ln[0];
+ if(c==='='){const f=ln.slice(1).split('|');P={id:f[0],lv,t:f[1],parts:{}};out.push(P);continue}
+ if(c==='@'){const f=ln.slice(1).split('|');p={id:f[0],k:f[1],a:f[2],b:f[3],f:f[4],bl:[],opts:[]};P.parts[f[0]]=p;b=null;continue}
+ if(!P)continue;
+ if(c==='*'){const f=ln.slice(1).split('|');p.opts.push(f);continue}
+ if(c==='>'){nb();b.s=ln.slice(1);continue}
+ if(c==='?'){const i=ln.lastIndexOf('|');if(!b)nb();const q=ln.slice(1,i),a=ln.slice(i+1);b.it.push(p.k==='mc'?{k:'mc',q,o:a.split(' / ')}:/^[01]$/.test(a)&&p.k!=='match'?{k:'rf',q,a:a==='1'}:a.includes(' / ')?{k:'mc',q,o:a.split(' / ')}:{k:'match',q,a});continue}
+ if(!b||(b.it.length&&/^[LH]/.test(p.id)))nb();
+ if(b.s)b.s+='\n'+ln;else b.x+=(b.x?'\n':'')+ln}
+return out};
+
+/* ---------- level ---------- */
+const LVS = ['A1', 'A2', 'B1'];
+const LVD = { A1: ['a1', 'aus', 'wa1', 'ta1', 'm1', 'g'], A2: ['a2', 'wa2', 'ta2', 'g'], B1: ['b1', 'wb1', 'wb1b', 'ta2', 'g'] };
+const lvReady = lv => LVD[lv].every(n => D[n]);
+const needLv = (...l) => need(...l.flatMap(x => LVD[x]));
+const lvChips = (cur = CFG.lv) => `<div class="chips lvc" role="group">${LVS.map(l => `<button class="chip" data-lv="${l}" aria-pressed="${l === cur}">${l}</button>`).join('')}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; CFG.lv = b.dataset.lv; saveCfg(); sfx('tap'); const y = scrollY; router(); setTimeout(() => scrollTo(0, y > 400 ? 0 : y), 30) });
 
 /* ---------- suara Jerman ---------- */
 const synth = window.speechSynthesis; let VO = [], playTok = 0;
@@ -153,7 +198,7 @@ function record(q, ok, given = '', why = '') {
   if (q.topic) { const p = ST.topic[q.topic] || (ST.topic[q.topic] = [0, 0]); p[0] += ok ? 1 : 0; p[1]++ }
   ST.days[dkey()] = (ST.days[dkey()] || 0) + 1;
   if (q.id && !q.gen) { ST.done[q.id] = 1; if (ok) { if (ST.wrong[q.id]) { ST.oaks = (ST.oaks || 0) + 1; delete ST.wrong[q.id] } } else ST.wrong[q.id] = (ST.wrong[q.id] || 0) + 1 }
-  if (!ok) { ST.log.unshift({ d: dkey(), id: q.id || '', s, q: strip(q.q).slice(0, 200), m: String(given).slice(0, 100), a: strip(q.ans || '').slice(0, 140), e: strip(q.ex || '').slice(0, 240), n: why }); ST.log.length = Math.min(ST.log.length, 300) }
+  if (!ok) { ST.log.unshift({ d: dkey(), id: q.id || '', s, q: strip(q.q).slice(0, 200), m: String(given).slice(0, 100), a: strip(q.ans || '').slice(0, 140), e: strip(window.exOf ? exOf(q) : q.ex || '').slice(0, 240), n: why }); ST.log.length = Math.min(ST.log.length, 300) }
   addXP(ok ? 3 : 1); mission('q', 1); if (ok) mission('ok', 1); if (q.skill === 'hoeren' && ok) mission('hoer', 1);
   later(); return ok
 }
