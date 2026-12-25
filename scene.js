@@ -55,7 +55,7 @@ function vista(p = daypart(), H = 360, o = {}) {
     [[bx - 14, by - 4, -30, '#5f8a4f'], [bx + 20, by + 10, 40, '#7aa36a'], [bx + 120, by + 16, 70, '#e2a24a'], [bx + 160, by - 30, -40, '#5f8a4f'], [bx + 60, by - 14, -60, '#d27a3a'], [W - 20, by - 44, -10, '#7aa36a']].forEach(([x, y, a, col]) => g.push(`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0q11-12 22 0q-11 12-22 0z" fill="${col}" stroke="#3f6236" stroke-width="1.2"/>`));
     g.push(vFritzi(o.fzX ?? bx + 110, by + 2, o.fzW ?? Math.min(150, H * .34), o.fz || 'hallo', 'vfz'));
   }
-  return `<svg class="vista" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g.join('')}</svg>`
+  return `<svg class="vista" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;z-index:0" aria-hidden="true">${g.join('')}</svg>`
 }
 /* gelombang bawah untuk header berwarna */
 const wave = (c, op = 1) => `<svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q70 0 150 16T300 14T400 8V40H0z" fill="${c}" opacity="${op}"/></svg>`;

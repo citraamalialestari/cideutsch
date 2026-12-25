@@ -30,7 +30,7 @@ Upload saja semua file v1.1 di atasnya dengan cara yang sama (1 commit). File de
 ## Data & keamanan
 
 - Progres lama (statistik, hari belajar, tema, kecepatan suara, draf) dipindahkan otomatis sekali ke format baru.
-- Semua data baru memakai awalan `dcf_`. Cache offline bernama `dcf-v3`.
+- Semua data baru memakai awalan `dcf_`. Cache offline bernama `dcf-v4`.
 - Service worker hanya menghapus cache berawalan `dcf-` dan cache lama aplikasi Jerman ini (`deutsch-v1`, `deutsch-v2`). Cache IELTS (`ielts2-v1`) dan data `ielts2_` tidak disentuh.
 - Tombol "Hapus data" di Profil hanya menghapus kunci `dcf_`.
 - Foto profil disimpan hanya di perangkat ini.
