@@ -15,7 +15,7 @@ document.addEventListener('click', e => { if (e.target.closest('button, .opt, a,
 (function boot() {
   applyLang(); applyTheme(); paintTabs();
   addEventListener('hashchange', router); router();
-  const sp = $('#splash'); if (sp) setTimeout(() => { sp.classList.add('off'); setTimeout(() => sp.remove(), 400) }, MOTION ? 700 : 50);
+  const sp = $('#splash'); if (sp) setTimeout(() => { sp.classList.add('off'); setTimeout(() => sp.remove(), 400) }, MOTION ? 1500 : 400);
   if (CFG.wald) { const once = () => { wald(true); removeEventListener('pointerdown', once) }; addEventListener('pointerdown', once) }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

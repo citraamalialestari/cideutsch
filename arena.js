@@ -5,7 +5,7 @@ const GAMES = [
   ['paare', 'Wortpaare', 'hase', 'Memory'], ['karten', 'Karteikarten', 'dachs', 'Wiederholen'], ['zahlen', 'Zahlen-Ohr', 'frosch', 'Zahlen, Uhrzeit, Preise'], ['buchst', 'Buchstabieren', 'schnecke', 'A, Be, Ce …']
 ];
 R.arena = async m => {
-  m.innerHTML = `<div class="wrap" style="padding-top:calc(12px + var(--top))">${head2(T('arena'), GAMES.length + ' ' + T('games'), 'konfetti')}<div class="grid2">${GAMES.map(([k, n, c, s], i) => `<a class="card ${['moss', 'honey', 'mist', 'rust'][i % 4]} lift" href="#/game/${k}" style="text-align:center;text-decoration:none;color:inherit;padding:12px">${critter(c, 76)}<b lang="de" style="display:block">${esc(n)}</b><small class="muted" lang="de">${esc(s)}</small>${ST.games[k] != null ? `<br><small>${esc(T('best'))}: <b>${ST.games[k]}</b></small>` : ''}</a>`).join('')}</div></div>`;
+  m.innerHTML = `<div class="wrap" style="padding-top:calc(12px + var(--top))">${head2(T('arena'), GAMES.length + ' ' + T('games'), 'fuchs', 'hc4')}<div class="grid2">${GAMES.map(([k, n, c, s], i) => `<a class="card ${['moss', 'honey', 'mist', 'rust'][i % 4]} lift" href="#/game/${k}" style="text-align:center;text-decoration:none;color:inherit;padding:12px">${critter(c, 76)}<b lang="de" style="display:block">${esc(n)}</b><small class="muted" lang="de">${esc(s)}</small>${ST.games[k] != null ? `<br><small>${esc(T('best'))}: <b>${ST.games[k]}</b></small>` : ''}</a>`).join('')}</div></div>`;
 };
 function gameEnd(k, score, ok, n, xp) { ST.games[k] = Math.max(ST.games[k] || 0, score); mission('game', 1); addXP(xp); later(); checkBadges(); cele(ok, n, { xp, again: () => router(), next: () => go('#/arena') }) }
 const FJ = [

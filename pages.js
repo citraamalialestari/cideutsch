@@ -15,11 +15,20 @@ function router() {
 }
 const go = h => { if (location.hash === h) router(); else location.hash = h };
 function topbar(title, back = '#/', right = '') { return `<div class="topbar"><a class="backb" href="${back}" aria-label="${esc(T('back'))}">${ICO.back}</a><b class="grow">${esc(title)}</b>${right}</div>` }
-const head2 = (t, p, sc = 'hallo', cls = '') => `<div class="head2 ${cls}">${scene(sc, 70)}<div><h1>${esc(t)}</h1>${p ? `<p>${esc(p)}</p>` : ''}</div></div>`;
+const HC = { 1: '#a9c99a', 2: '#e9c98a', 3: '#a6c5d4', 4: '#e7b296', 5: '#c4b6e0' }, HCD = { 1: '#3a5a3e', 2: '#5a4a2c', 3: '#2f4e57', 4: '#5c3f31', 5: '#4a3f5e' };
+const head2 = (t, p, sc = 'hallo', cls = '') => { const k = (cls.match(/hc(\d)/) || [])[1] || ([...String(t)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 5 + 1), dark = document.documentElement.dataset.theme === 'dark'; return `<div class="hd hc${k}">${wave(dark ? HCD[k] : HC[k])}<div class="hdt"><h1>${esc(t)}</h1>${p ? `<p>${esc(p)}</p>` : ''}</div><div class="hdi">${CR[sc] ? critter(sc, 96) : scene(SCENES[sc] ? sc : 'hallo', 92)}</div></div>` };
 const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
 const bar = (v, max, c = '') => `<div class="bar"><i style="width:${Math.min(100, pct(v, max))}%${c ? ';background:' + c : ''}"></i></div>`;
 const allLessons = () => [...(D.aus || []), ...(D.a1 || [])];
 const lessonById = id => allLessons().find(l => l.id === id);
+function trail(L, cur) {
+  const RH = 104, xs = [50, 72, 50, 28], H = L.length * RH + 30, pts = L.map((l, i) => [xs[i % 4], 50 + i * RH]);
+  let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${y0 + RH / 2} ${x1} ${y1 - RH / 2} ${x1} ${y1}` }
+  const deco = [critter('schnecke', 34), THINGSVG('pilz'), THINGSVG('eichel'), `<svg width="40" height="48" viewBox="0 0 40 48"><rect x="17" y="30" width="6" height="16" fill="#6a4a30"/><circle cx="20" cy="22" r="16" fill="#7aa36a"/><circle cx="14" cy="18" r="3" fill="#d6463c"/><circle cx="25" cy="26" r="3" fill="#d6463c"/></svg>`];
+  return `<div class="trail" style="height:${H}px"><svg class="tr" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" stroke="#e7d2a8" stroke-width="30" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${d}" stroke="#f6e8c8" stroke-width="12" stroke-dasharray="1 26" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+  ${L.map((l, i) => { const [x, y] = pts[i], st = ST.less[l.id] ? 'done' : cur && cur.id === l.id ? 'next' : '', side = x <= 50 ? 'r' : 'l'; return `<a class="tn ${st} ${side}" href="#/lesson/${l.id}" style="left:${x}%;top:${y}px"><span class="st2">${ST.less[l.id] ? '✓' : i + 1}</span><span class="lb" lang="de">${esc(l.t)}<small>${esc(l.sub || '')}</small></span>${st === 'next' ? `<span class="mf ${side}">${scene('hallo', 58)}</span>` : ''}</a>` }).join('')}
+  ${L.map((_, i) => i % 3 === 1 ? `<span class="deco" style="left:${xs[i % 4] > 50 ? 84 : 4}%;top:${50 + i * RH - 24}px">${deco[i % deco.length]}</span>` : '').join('')}</div>` }
+const THINGSVG = k => `<svg width="34" height="34" viewBox="0 0 120 120">${THING[k] || ''}</svg>`;
 const nextLesson = () => (D.a1 || []).find(l => !ST.less[l.id]) || (D.aus || []).find(l => !ST.less[l.id]);
 const critOr = (k, s = 70) => CR[k] ? critter(k, s) : SCENES[k] ? scene(k, s * .8) : critter('igel', s);
 const GREET = { morgen: 'Guten Morgen', tag: 'Guten Tag', abend: 'Guten Abend', nacht: 'Guten Abend' };
@@ -27,19 +36,21 @@ const TIPS = [['Lern jeden Tag ein bisschen.', 'Belajar sedikit tiap hari lebih 
 function avaHTML(sz = 52) { return `<span class="ava" style="width:${sz}px;height:${sz}px">${CFG.photo ? `<img src="${CFG.photo}" alt="">` : avatarSVG(CFG.ava || 'fritzi', sz - 6)}</span>` }
 
 /* ---------- Beranda ---------- */
+const MISI = { q: 'igel', ok: 'hase', hoer: 'eule', less: 'dachs', game: 'fuchs', wort: 'maus' };
 R.home = async m => {
-  await need('a1', 'aus', 'story'); const dp = daypart(), nl = nextLesson(), tip = TIPS[(new Date().getDate() + new Date().getMonth()) % TIPS.length];
+  await need('a1', 'aus', 'story'); const dp = daypart(), nl = nextLesson(), ti = (new Date().getDate() + new Date().getMonth()) % TIPS.length, tip = TIPS[ti];
   const lv = level(), mis = todayMissions(), ch = (D.story || []).find(c => !ST.story[c.id]) || D.story[0], xg = CFG.xpGoal || 50, xt = xpToday();
   const plan = LS.get('plan', null), wk = plan ? Math.min(plan.w, Math.floor((Date.now() - plan.start) / 6048e5) + 1) : 0;
   const planItems = plan ? planWeek(plan, wk) : [];
-  m.innerHTML = `<div class="banner">${forestScene(dp)}<div class="bt"><h1 lang="de">${GREET[dp]}${CFG.name ? ', ' + esc(CFG.name) : ''}!</h1><p>${esc(T('dailygoal', xt, xg))}</p></div><a class="who" href="#/profile" aria-label="${esc(T('profile'))}">${avaHTML(58)}</a></div>
+  m.innerHTML = `<div class="hero ${dp}">${vista(dp, 400, { branchY: 262, fz: pick(['hallo', 'eichel', 'lesen', 'kakao']), fzW: 124, fzX: 318 })}
+   <div class="hi"><h1 lang="de">${GREET[dp]}${CFG.name ? ',<br>' + esc(CFG.name) : ''}!<small>${esc(T('dailygoal', xt, xg))}</small></h1><a href="#/profile" aria-label="${esc(T('profile'))}">${avaHTML(56)}</a></div>
+   <button class="bubble" data-say="${esc(tip[0])}" lang="de">${esc(tip[0])} ${ICO.vol.replace('<svg ', '<svg width="16" height="16" style="vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2" ')}${CFG.hilfe ? `<small dir="auto" lang="${CFG.lang}">${esc(T('tip' + ti))}</small>` : ''}</button></div>
   <div class="wrap">
    <div class="board"><div><b>${streak()}</b><small>${esc(T('streak'))}</small></div><div><b>${today()}</b><small>${esc(T('qtoday'))}</small></div><div><b>${lv.l}</b><small>${esc(T('xplevel', '')).trim()}</small></div></div>
-   <div class="card honey"><div class="row" style="align-items:center">${scene(pick(['denken', 'lesen', 'bleistift', 'kakao']), 78)}<div class="grow"><small class="muted"><b>${esc(T('tip'))}</b></small><p lang="de" dir="ltr" style="margin:4px 0;font-weight:800;font-size:18px">${esc(tip[0])} ${say1(tip[0])}</p>${hilfe(T('tip' + TIPS.indexOf(tip)))}</div></div></div>
-   ${nl ? `<a class="card moss lift" href="#/lesson/${nl.id}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">${critOr(nl.c, 62)}<div class="grow"><small class="muted"><b>${esc(T('contlearn'))}</b></small><h3 lang="de" style="margin:2px 0">${esc(nl.t)}</h3><small lang="de">${esc(nl.sub || '')}</small></div><span class="btn sm">${esc(T('cont'))}</span></a>` : ''}
-   <div class="card"><h3>${esc(T('missions'))}</h3>${mis.map(([k, n, lab]) => { const v = Math.min(n, misVal(k)); return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${v >= n ? '✓ ' : ''}${esc(T(lab))}</span><small class="muted">${v}/${n}</small></div>${bar(v, n)}</div>` }).join('')}
-    <div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span>XP</span><small class="muted">${xt}/${xg}</small></div>${bar(xt, xg, 'var(--honey)')}</div></div>
-   ${ch ? `<a class="card mist lift" href="#/story/${ch.id}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">${scene('koffer', 70)}<div class="grow"><small class="muted"><b>${esc(T('story'))} · ${esc(T('chapter'))} ${ch.id}</b></small><h3 lang="de" style="margin:2px 0">${esc(ch.t)}</h3><small lang="de">Fritzis Reise</small></div></a>` : ''}
+   ${nl ? `<a class="cont" href="#/lesson/${nl.id}"><div class="grow"><small>${esc(T('contlearn'))} · ${nl.id.startsWith('aus') ? 'Aussprache' : 'A1'}</small><h3 lang="de">${esc(nl.t)}</h3><span class="btn sm">${esc(T('open'))}</span></div>${SPROUT}</a>` : ''}
+   <div class="card"><h3>${esc(T('missions'))}</h3>${mis.map(([k, n, lab]) => { const v = Math.min(n, misVal(k)); return `<div class="mis">${critter(MISI[k] || 'igel', 46)}<div class="grow"><b>${v >= n ? '✓ ' : ''}${esc(T(lab))}</b>${bar(v, n)}</div><span class="n">${v}/${n}</span></div>` }).join('')}
+    <div class="mis">${scene('eichel', 40)}<div class="grow"><b>XP</b>${bar(xt, xg, 'var(--honey)')}</div><span class="n">${xt}/${xg}</span></div></div>
+   ${ch ? `<a class="storyc" href="#/story/${ch.id}"><div class="grow"><small>${esc(T('story'))} · ${Object.keys(ST.story).length}/${D.story.length} ${esc(T('chapter'))}</small><h3 lang="de">Fritzis Reise: ${esc(ch.t)}</h3><span class="btn sm">${esc(T('open'))}</span></div>${ENVELOPE}</a>` : ''}
    <div class="card"><h3>${esc(T('plantoday'))}</h3>${plan ? `<p class="muted small">${esc(T('weeks', plan.w))} · ${wk}/${plan.w}</p>${planItems.map(i => `<a class="li" href="${i.href}" style="margin:6px 0;box-shadow:none"><span>${i.done ? '✓' : '○'}</span><span class="grow" lang="de">${esc(i.t)}</span></a>`).join('')}` : `<p class="muted">${esc(T('plansub'))}</p>`}<a class="btn alt sm" href="#/plan">${esc(T('plan'))}</a></div>
    <h2>${esc(T('shortcuts'))}</h2>
    <div class="grid2">${[['#/text/hoeren', 'Hören', 'eule', 't3'], ['#/text/lesen', 'Lesen', 'dachs', 't1'], ['#/words', 'Wortschatz', 'hase', 't2'], ['#/quiz?t=wrong', T('mistakes'), 'schnecke', 't4'], ['#/forest', T('forest'), 'reh', 't1'], ['#/pruef', T('pruef'), 'uhr', 't3']].map(([h, t, c, k]) => `<div class="list"><a class="${k}" href="${h}" style="flex-direction:column;text-align:center;gap:4px">${CR[c] ? critter(c, 52) : scene(c, 46)}<b>${esc(t)}</b></a></div>`).join('')}</div>
@@ -49,7 +60,7 @@ R.home = async m => {
 R.learn = async m => {
   await need('a1', 'aus', 'wa1', 'ta1', 'story'); const A = D.a1, nl = nextLesson(), nd = A.filter(l => ST.less[l.id]).length, ad = D.aus.filter(l => ST.less[l.id]).length;
   const nw = Object.values(D.wa1).reduce((s, t) => s + t.w.split('\n').length, 0);
-  m.innerHTML = `<div class="wrap" style="padding-top:calc(12px + var(--top))">${head2(T('learn'), `A1 · ${nd}/${A.length} ${T('lessons')}`, 'lesen')}
+  m.innerHTML = `<div class="wrap" style="padding-top:calc(12px + var(--top))">${head2(T('learn'), `A1 · ${nd}/${A.length} ${T('lessons')}`, 'lesen', 'hc1')}
   <div class="chips" role="group"><button class="chip" aria-pressed="true">A1</button></div>
   <h2>${esc(T('sections'))}</h2>
   <div class="list">
@@ -64,9 +75,9 @@ R.learn = async m => {
    <a href="#/placement">${scene('lupe', 46)}<span class="grow"><b>${esc(T('placement'))}</b><small>${ST.place ? esc(T('placeres', (lessonById(ST.place) || {}).t || '')) : '15 ' + esc(T('questions'))}</small></span></a>
   </div>
   <h2>${esc(T('path'))} · A1</h2>
-  <div class="path">${A.map((l, i) => `<a class="node ${ST.less[l.id] ? 'done' : nl && nl.id === l.id ? 'next' : ''}" href="#/lesson/${l.id}"><span class="stone">${ST.less[l.id] ? '✓' : i + 1}</span><span class="nt" lang="de">${esc(l.t)}<small>${esc(l.sub || '')}</small></span></a>`).join('')}</div></div>`;
+  ${trail(A, nl)}</div>`;
 };
-R.aus = async m => { await need('aus'); m.innerHTML = topbar('Aussprache', '#/learn') + `<div class="wrap">${head2('Aussprache', 'Laute, Buchstaben, Melodie', 'musik')}<div class="path">${D.aus.map((l, i) => `<a class="node ${ST.less[l.id] ? 'done' : ''}" href="#/lesson/${l.id}"><span class="stone">${ST.less[l.id] ? '✓' : i + 1}</span><span class="nt" lang="de">${esc(l.t)}<small>${esc(l.sub || '')}</small></span></a>`).join('')}</div></div>` };
+R.aus = async m => { await need('aus'); m.innerHTML = topbar('Aussprache', '#/learn') + `<div class="wrap">${head2('Aussprache', 'Laute, Buchstaben, Melodie', 'musik')}${trail(D.aus, D.aus.find(l => !ST.less[l.id]))}</div>` };
 
 /* ---------- Materi ---------- */
 const ROLE = { p1: 'Position 1', v: 'Verb (Pos. 2)', s: 'Subjekt', m: 'Mittelfeld', v2: 'Satzende', ns: 'Nebensatz' };
@@ -118,7 +129,7 @@ function cele(ok, n, { xp = 0, again, next, label } = {}) {
   const r = n ? ok / n : 0, k = ok === n && n > 0 ? 0 : r >= .85 ? 1 : r >= .65 ? 2 : r >= .4 ? 3 : 4;
   const last = LS.get('celLast', {}), pool = CEL[k].filter(s => s !== last[k]), sc = pick(pool.length ? pool : CEL[k]); last[k] = sc; LS.set('celLast', last);
   sfx(k <= 1 ? 'win' : 'tap');
-  const c = el(`<div class="cele k${k}" role="dialog" aria-modal="true">${k <= 1 && MOTION ? Array.from({ length: 22 }, (_, i) => `<i class="conf" style="left:${(i * 37) % 100}%;animation-delay:${(i % 7) * .15}s;background:${['#e9a23b', '#7aa35c', '#d9714e', '#7fa6c9', '#c89bd0'][i % 5]}"></i>`).join('') : ''}<div class="hill"></div><div class="cw">${scene(sc, 170, k === 0 && MOTION ? 'bounce' : '')}<span class="cm">${esc(label || T('cel' + k))}</span>
+  const c = el(`<div class="cele k${k}" role="dialog" aria-modal="true">${k <= 1 && MOTION ? Array.from({ length: 22 }, (_, i) => `<i class="conf" style="left:${(i * 37) % 100}%;animation-delay:${(i % 7) * .15}s;background:${['#e9a23b', '#7aa35c', '#d9714e', '#7fa6c9', '#c89bd0'][i % 5]}"></i>`).join('') : ''}<svg class="hillw" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q90 10 190 60T400 40V200H0z" fill="#9cbc86"/><path d="M0 120Q120 70 230 110T400 100V200H0z" fill="#86a972"/></svg><div class="cw">${scene(sc, 200, k === 0 && MOTION ? 'bounce' : '')}<span class="cm">${esc(label || T('cel' + k))}</span>
    <div class="board"><div><b data-cnt="${xp}">0</b><small>XP</small></div><div><b>${pct(ok, n)}%</b><small>${esc(T('accuracy'))}</small></div><div><b>${streak()}</b><small>${esc(T('streak'))}</small></div></div>
    <div class="row" style="justify-content:center">${again ? `<button class="btn alt" data-a>${esc(T('again'))}</button>` : ''}<button class="btn" data-n>${esc(T('cont'))}</button></div></div></div>`);
   document.body.append(c); const b = $('[data-cnt]', c); let v = 0; const st = Math.max(1, Math.ceil(xp / 30)); const t = setInterval(() => { v = Math.min(xp, v + st); b.textContent = '+' + v; if (v >= xp) clearInterval(t) }, MOTION ? 30 : 1);

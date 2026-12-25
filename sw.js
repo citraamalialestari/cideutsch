@@ -1,7 +1,7 @@
 /* Deutsch Cifocus · service worker. Hanya menghapus cache berawalan dcf- dan cache lama aplikasi Jerman ini (deutsch-v1, deutsch-v2). */
-const CACHE = "dcf-v2";
+const CACHE = "dcf-v3";
 const OLD = ["deutsch-v1", "deutsch-v2"];
-const FILES = ["./","./app.css","./arena.js","./aussprache.html","./bank.js","./boot.js","./core.js","./data-a1.js","./data-aus.js","./data-sima1.js","./data-story.js","./data-ta1.js","./data-ui.js","./data-ui2.js","./data-ui3.js","./data-hilfe-en.js","./data-wa1.js","./fritzi.js","./icon-180.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./index.html","./manifest.webmanifest","./pages.js","./pages2.js","./sim.js"];
+const FILES = ["./","./app.css","./arena.js","./aussprache.html","./bank.js","./boot.js","./core.js","./data-a1.js","./data-aus.js","./data-sima1.js","./data-story.js","./data-ta1.js","./data-ui.js","./data-ui2.js","./data-ui3.js","./data-hilfe-en.js","./data-wa1.js","./fritzi.js","./icon-180.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./index.html","./manifest.webmanifest","./pages.js","./pages2.js","./sim.js","./scene.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith("dcf-") && k !== CACHE) || OLD.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
