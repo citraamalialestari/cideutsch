@@ -67,11 +67,13 @@ const say1 = (t, v = '') => `<button class="sb" data-say="${esc(strip(t))}" data
 /* Hilfe: tertutup, hanya dibuka bila diketuk */
 /* teks bantuan sesuai bahasa menu: id = asli, bahasa lain = file data-hilfe-xx (cadangan English) */
 const HX = (kind, key, idText) => { if (CFG.lang === 'id') return idText; const H = D['hilfe-' + CFG.lang] || D['hilfe-en']; return (H && H[kind] && H[kind][key]) || idText };
+/* terjemahan sub/catatan/alasan materi (D.tr); menu Deutsch memakai teks asli */
+const TRL = (id, k, i, orig) => { if (CFG.lang === 'de' || !D.tr) return orig; const t = (D.tr[CFG.lang] || D.tr.en)[id]; if (!t) return orig; const v = k === 's' ? t[0] : (t[k === 'n' ? 1 : 2] || [])[i]; return v || orig };
 const hilfe = txt => (!CFG.hilfe || !txt || document.body.classList.contains('exam')) ? '' : `<details class="hilfe"><summary>${ICO.help}<span>Hilfe</span></summary><div class="hb" dir="ltr">${col(txt)}</div></details>`;
 
 /* ---------- data dimuat saat dibutuhkan ---------- */
 const loading = {};
-const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=4'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
+const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=5'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
 const need = (...ns) => Promise.all(ns.map(need1));
 
 /* ---------- suara Jerman ---------- */

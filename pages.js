@@ -7,10 +7,10 @@ function router() {
   stopSay(); if (leaveFn) { try { leaveFn() } catch (e) {} leaveFn = null }
   document.body.classList.remove('exam'); $('.pop') && $('.pop').remove(); $('.cele') && $('.cele').remove();
   const h = decodeURIComponent(location.hash.slice(1) || '/'), [path, qs] = h.split('?'), parts = path.split('/').filter(Boolean), name = parts[0] || 'home';
-  const fn = R[name] || R.home, m = main(); m.innerHTML = ''; document.body.classList.toggle('sub', !TABS.includes(name) || (name === 'sim' && parts.length > 0));
+  const fn = R[name] || R.home, m = main(); m.innerHTML = ''; document.body.classList.toggle('sub', !TABS.includes(name) || (name === 'sim' && parts.length > 1));
   $$('#tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.r === name ? 'page' : 'false'));
   scrollTo(0, 0);
-  const pre = CFG.lang === 'id' ? Promise.resolve() : need(D['hilfe-' + CFG.lang] ? 'hilfe-' + CFG.lang : 'hilfe-en').catch(() => {});
+  const pre = Promise.all([CFG.lang === 'id' ? 0 : need(D['hilfe-' + CFG.lang] ? 'hilfe-' + CFG.lang : 'hilfe-en').catch(() => {}), CFG.lang === 'de' ? 0 : need('tr').catch(() => {})]);
   pre.then(() => fn(m, parts.slice(1), new URLSearchParams(qs || ''))).catch(err => { console.error(err); m.innerHTML = topbar('…', '#/') + `<div class="wrap"><div class="card rust"><p>${esc(err.message || err)}</p><button class="btn" onclick="location.reload()">↻</button></div></div>` }); return;
 }
 const go = h => { if (location.hash === h) router(); else location.hash = h };
@@ -26,7 +26,7 @@ function trail(L, cur) {
   let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${y0 + RH / 2} ${x1} ${y1 - RH / 2} ${x1} ${y1}` }
   const deco = [critter('schnecke', 34), THINGSVG('pilz'), THINGSVG('eichel'), `<svg width="40" height="48" viewBox="0 0 40 48"><rect x="17" y="30" width="6" height="16" fill="#6a4a30"/><circle cx="20" cy="22" r="16" fill="#7aa36a"/><circle cx="14" cy="18" r="3" fill="#d6463c"/><circle cx="25" cy="26" r="3" fill="#d6463c"/></svg>`];
   return `<div class="trail" style="height:${H}px"><svg class="tr" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" stroke="#e7d2a8" stroke-width="30" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${d}" stroke="#f6e8c8" stroke-width="12" stroke-dasharray="1 26" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
-  ${L.map((l, i) => { const [x, y] = pts[i], st = ST.less[l.id] ? 'done' : cur && cur.id === l.id ? 'next' : '', side = x <= 50 ? 'r' : 'l'; return `<a class="tn ${st} ${side}" href="#/lesson/${l.id}" style="left:${x}%;top:${y}px"><span class="st2">${ST.less[l.id] ? '✓' : i + 1}</span><span class="lb" lang="de">${esc(l.t)}<small>${esc(l.sub || '')}</small></span>${st === 'next' ? `<span class="mf ${side}">${scene('hallo', 58)}</span>` : ''}</a>` }).join('')}
+  ${L.map((l, i) => { const [x, y] = pts[i], st = ST.less[l.id] ? 'done' : cur && cur.id === l.id ? 'next' : '', side = x <= 50 ? 'r' : 'l'; return `<a class="tn ${st} ${side}" href="#/lesson/${l.id}" style="left:${x}%;top:${y}px"><span class="st2">${ST.less[l.id] ? '✓' : i + 1}</span><span class="lb"><span lang="de">${esc(l.t)}</span><small>${esc(TRL(l.id, 's', 0, l.sub || ''))}</small></span>${st === 'next' ? `<span class="mf ${side}">${scene('hallo', 58)}</span>` : ''}</a>` }).join('')}
   ${L.map((_, i) => i % 3 === 1 ? `<span class="deco" style="left:${xs[i % 4] > 50 ? 84 : 4}%;top:${50 + i * RH - 24}px">${deco[i % deco.length]}</span>` : '').join('')}</div>` }
 const THINGSVG = k => `<svg width="34" height="34" viewBox="0 0 120 120">${THING[k] || ''}</svg>`;
 const nextLesson = () => (D.a1 || []).find(l => !ST.less[l.id]) || (D.aus || []).find(l => !ST.less[l.id]);
@@ -77,7 +77,7 @@ R.learn = async m => {
   <h2>${esc(T('path'))} · A1</h2>
   ${trail(A, nl)}</div>`;
 };
-R.aus = async m => { await need('aus'); m.innerHTML = topbar('Aussprache', '#/learn') + `<div class="wrap">${head2('Aussprache', 'Laute, Buchstaben, Melodie', 'musik')}${trail(D.aus, D.aus.find(l => !ST.less[l.id]))}</div>` };
+R.aus = async m => { await need('aus'); m.innerHTML = topbar('Aussprache', '#/learn') + `<div class="wrap">${head2('Aussprache', { id: 'Bunyi, huruf, intonasi', de: 'Laute, Buchstaben, Melodie' }[CFG.lang] || 'Sounds, letters, melody', 'musik')}${trail(D.aus, D.aus.find(l => !ST.less[l.id]))}</div>` };
 
 /* ---------- Materi ---------- */
 const ROLE = { p1: 'Position 1', v: 'Verb (Pos. 2)', s: 'Subjekt', m: 'Mittelfeld', v2: 'Satzende', ns: 'Nebensatz' };
@@ -100,14 +100,14 @@ function lessonBody(l) {
   if (l.alpha) h += `<div class="grid3" dir="ltr" lang="de" style="grid-template-columns:repeat(auto-fill,minmax(64px,1fr));margin-top:10px">${Object.entries(LETTER).map(([k, v]) => `<button class="btn alt" data-say="${esc(v)}" style="flex-direction:column;padding:6px;min-height:64px"><b style="font-size:22px">${k}</b><small>${esc(v)}</small></button>`).join('')}</div>`;
   h += hilfe(HX('l', l.id, l.hilfe)) + `</section>`;
   h += `<section class="part p2"><h2><span class="no">2</span>Schritt für Schritt</h2><div dir="ltr" lang="de">${l.steps.map((s, i) => `<div class="step"><i>${i + 1}</i><div>${col(s)}</div></div>`).join('')}</div></section>`;
-  h += `<section class="part p3"><h2><span class="no">3</span>Beispiele</h2><div dir="ltr" lang="de">${l.bsp.map(([d, n]) => `<div class="ex"><span class="de">${col(d)}</span>${say(d)}${n ? `<span class="n">${col(n)}</span>` : ''}</div>`).join('')}</div></section>`;
-  h += `<section class="part p4"><h2><span class="no">4</span>Typische Fehler</h2><div dir="ltr" lang="de">${l.fehler.map(([a, b, c]) => `<div class="fx"><s>${col(a)}</s> → <span class="ok">${col(b)}</span><br><small>${col(c)}</small></div>`).join('')}</div></section>`;
+  h += `<section class="part p3"><h2><span class="no">3</span>Beispiele</h2><div dir="ltr" lang="de">${l.bsp.map(([d, n], i) => `<div class="ex"><span class="de">${col(d)}</span>${say(d)}${n ? `<span class="n" dir="auto" lang="${CFG.lang}">${col(TRL(l.id, 'n', i, n))}</span>` : ''}</div>`).join('')}</div></section>`;
+  h += `<section class="part p4"><h2><span class="no">4</span>Typische Fehler</h2><div dir="ltr" lang="de">${l.fehler.map(([a, b, c], i) => `<div class="fx"><s>${col(a)}</s> → <span class="ok">${col(b)}</span><br><small dir="auto" lang="${CFG.lang}">${col(TRL(l.id, 'f', i, c))}</small></div>`).join('')}</div></section>`;
   return h + `<section class="part p5"><h2><span class="no">5</span>Übung</h2><div data-ueb></div></section>`;
 }
 R.lesson = async (m, [id]) => {
   await need('a1', 'aus', 'wa1', 'ta1'); const l = lessonById(id); if (!l) return go('#/learn'); buildBank();
   const back = id.startsWith('aus') ? '#/aus' : '#/learn';
-  m.innerHTML = topbar(l.t, back) + `<div class="wrap"><div class="head2 ${id.startsWith('aus') ? '' : 'moss'}" style="background:var(--mossL)">${critOr(l.c, 70)}<div><h1 lang="de">${esc(l.t)}</h1><p lang="de">${esc(l.sub || '')}</p></div></div>${lessonBody(l)}</div>`;
+  m.innerHTML = topbar(l.t, back) + `<div class="wrap"><div class="head2 ${id.startsWith('aus') ? '' : 'moss'}" style="background:var(--mossL)">${critOr(l.c, 70)}<div><h1 lang="de">${esc(l.t)}</h1><p>${esc(TRL(l.id, 's', 0, l.sub || ''))}</p></div></div>${lessonBody(l)}</div>`;
   $$('[data-kt]', m).forEach(b => b.onclick = () => { $$('[data-kt]', m).forEach(x => x.classList.remove('hit')); b.classList.add('hit'); const o = $('[data-ktout]', b.closest('section')); if (o) o.innerHTML = col('**' + esc(b.dataset.kt) + '**'); speak([{ text: b.dataset.kt }]) });
   const qs = (l.ueb || []).map((_, i) => BYID[l.id + '-' + i]).filter(Boolean);
   runSet($('[data-ueb]', m), qs, { mode: 'lesson', onEnd: (ok, n) => { if (!ST.less[l.id]) { ST.less[l.id] = 1; mission('less', 1); addXP(20) } later(); checkBadges(); cele(ok, n, { xp: ok * 3 + (n - ok) + 20, again: () => go('#/lesson/' + id), next: () => { const nl = nextLesson(); go(nl ? '#/lesson/' + nl.id : back) } }) } });

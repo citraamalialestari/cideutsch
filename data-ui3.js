@@ -132,3 +132,29 @@ ko: ['매일 조금씩이 일주일에 한 번 많이보다 낫습니다.', '명
 const U = window.UI || (window.UI = {});
 for (const l in L3) { if (L3[l].length !== K3.length) console.warn('ui3', l, L3[l].length); U[l] = U[l] || {}; K3.forEach((k, i) => { U[l][k] = L3[l][i] }) }
 })();
+/* subjudul permainan Arena */
+(function () {
+const K = ['gs_blitz', 'gs_satz', 'gs_diktat', 'gs_fehler', 'gs_paare', 'gs_karten', 'gs_zahlen', 'gs_buchst'];
+const L = {
+id: ['60 detik · der/die/das', 'Susun kata', 'Dengar + tulis', 'Cari kesalahan', 'Cari pasangan', 'Ulang kartu kata', 'Angka, jam, harga', 'Mengeja huruf'],
+en: ['60 s · der/die/das', 'Build sentences', 'Listen + write', 'Find the mistake', 'Memory pairs', 'Review flashcards', 'Numbers, times, prices', 'Spelling'],
+de: ['60 s · Artikel', 'Wörter ordnen', 'Hören + Schreiben', 'Finde den Fehler', 'Memory', 'Wiederholen', 'Zahlen, Uhrzeit, Preise', 'A, Be, Ce …'],
+ms: ['60 saat · der/die/das', 'Susun perkataan', 'Dengar + tulis', 'Cari kesilapan', 'Cari pasangan', 'Ulang kad', 'Nombor, masa, harga', 'Mengeja'],
+es: ['60 s · der/die/das', 'Ordena palabras', 'Escucha + escribe', 'Busca el error', 'Parejas', 'Repasar tarjetas', 'Números, horas, precios', 'Deletrear'],
+fr: ['60 s · der/die/das', 'Ordonne les mots', 'Écoute + écris', 'Trouve l’erreur', 'Memory', 'Réviser les cartes', 'Nombres, heures, prix', 'Épeler'],
+pt: ['60 s · der/die/das', 'Ordene as palavras', 'Ouça + escreva', 'Ache o erro', 'Pares', 'Revisar cartões', 'Números, horas, preços', 'Soletrar'],
+it: ['60 s · der/die/das', 'Ordina le parole', 'Ascolta + scrivi', 'Trova l’errore', 'Memory', 'Ripassa le carte', 'Numeri, orari, prezzi', 'Fare lo spelling'],
+nl: ['60 s · der/die/das', 'Woorden ordenen', 'Luisteren + schrijven', 'Zoek de fout', 'Memory', 'Kaarten herhalen', 'Getallen, tijden, prijzen', 'Spellen'],
+tr: ['60 sn · der/die/das', 'Kelimeleri sırala', 'Dinle + yaz', 'Hatayı bul', 'Eşleştirme', 'Kartları tekrarla', 'Sayılar, saatler, fiyatlar', 'Heceleme'],
+ru: ['60 с · der/die/das', 'Собери предложение', 'Слушай + пиши', 'Найди ошибку', 'Пары', 'Повтор карточек', 'Числа, время, цены', 'По буквам'],
+ar: ['60 ث · der/die/das', 'رتّب الكلمات', 'استمع + اكتب', 'اعثر على الخطأ', 'الأزواج', 'مراجعة البطاقات', 'أرقام، أوقات، أسعار', 'التهجئة'],
+hi: ['60 से. · der/die/das', 'शब्द क्रम से लगाएँ', 'सुनें + लिखें', 'गलती खोजें', 'जोड़े मिलाएँ', 'कार्ड दोहराएँ', 'संख्या, समय, कीमत', 'स्पेलिंग'],
+th: ['60 วิ · der/die/das', 'เรียงคำ', 'ฟัง + เขียน', 'หาที่ผิด', 'จับคู่', 'ทบทวนการ์ด', 'ตัวเลข เวลา ราคา', 'สะกดคำ'],
+vi: ['60 giây · der/die/das', 'Sắp xếp từ', 'Nghe + viết', 'Tìm lỗi sai', 'Ghép cặp', 'Ôn thẻ', 'Số, giờ, giá', 'Đánh vần'],
+zh: ['60 秒 · der/die/das', '连词成句', '听写', '找错误', '配对', '复习卡片', '数字、时间、价格', '拼读'],
+ja: ['60秒 · der/die/das', '語順ならべ', '聞いて書く', 'まちがい探し', 'ペア合わせ', 'カード復習', '数字・時刻・値段', 'スペル'],
+ko: ['60초 · der/die/das', '단어 배열', '듣고 쓰기', '틀린 곳 찾기', '짝 맞추기', '카드 복습', '숫자, 시간, 가격', '철자 말하기']
+};
+const U = window.UI || (window.UI = {});
+for (const l in L) { U[l] = U[l] || {}; K.forEach((k, i) => { U[l][k] = L[l][i] }) }
+})();

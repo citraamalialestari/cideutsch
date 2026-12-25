@@ -1,6 +1,12 @@
 'use strict';
 /* Simulasi A1 (struktur Goethe-Zertifikat A1: Start Deutsch 1). Soal orisinal, bukan soal resmi. */
 const SIMSEC = [['Hören', 20 * 60], ['Lesen', 25 * 60], ['Schreiben', 20 * 60], ['Sprechen', 15 * 60]];
+const EXI = {
+  de: [['Teil', 'Zeit', 'Aufgaben'], ['ca. 20 Min.', 'ca. 25 Min.', 'ca. 20 Min.', 'ca. 15 Min. (Gruppe)'], 'Formular + Nachricht', 'Goethe: max. 100 Punkte, bestanden ab 60. telc Deutsch A1 = Start Deutsch 1 (gemeinsam mit telc entwickelt; telc zählt 60 Punkte, bestanden ab 36). ÖSD Zertifikat A1: schriftliches Modul (Lesen, Hören, Schreiben) und mündliches Modul (Einzelprüfung, ca. 10 Min.); Module einzeln möglich.'],
+  id: [['Bagian', 'Waktu', 'Tugas'], ['± 20 menit', '± 25 menit', '± 20 menit', '± 15 menit (kelompok)'], 'Formulir + pesan', 'Goethe: maksimal 100 poin, lulus mulai 60. telc Deutsch A1 = Start Deutsch 1 (dikembangkan bersama telc; telc memakai 60 poin, lulus mulai 36). ÖSD Zertifikat A1: modul tertulis (Lesen, Hören, Schreiben) dan modul lisan (sendiri, ± 10 menit); modul bisa diambil terpisah.'],
+  en: [['Part', 'Time', 'Tasks'], ['about 20 min', 'about 25 min', 'about 20 min', 'about 15 min (group)'], 'Form + message', 'Goethe: max. 100 points, pass from 60. telc Deutsch A1 = Start Deutsch 1 (developed together with telc; telc uses 60 points, pass from 36). ÖSD Zertifikat A1: a written module (Lesen, Hören, Schreiben) and an oral module (individual, about 10 min); modules can be taken separately.']
+};
+function examInfo() { const x = EXI[CFG.lang] || EXI.en; return `<div class="scrollx"><table><tr>${x[0].map(h => `<th>${h}</th>`).join('')}</tr>${['Hören', 'Lesen', 'Schreiben', 'Sprechen'].map((n, i) => `<tr><td lang="de">${n}</td><td>${x[1][i]}</td><td>${i === 2 ? x[2] : 'Teil 1–3'}</td></tr>`).join('')}</table></div><p class="small">${x[3]}</p>` }
 const PLAYS = { H1: 2, H2: 1, H3: 2 };
 const simState = () => LS.get('simrun', null), simSave = s => LS.set('simrun', s);
 R.sim = async (m, [id]) => {
@@ -10,8 +16,7 @@ R.sim = async (m, [id]) => {
   ${run ? `<a class="card honey lift" href="#/sim/${run.id}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">${scene('uhr', 56)}<div class="grow"><b>${esc(T('resume'))}</b><br><small lang="de">${esc((D.sima1.find(p => p.id === run.id) || {}).t || '')} · ${SIMSEC[run.sec][0]}</small></div></a>` : ''}
   <div class="list">${D.sima1.map((p, i) => { const last = ST.sim.filter(s => s.id === p.id).slice(-1)[0]; return `<a class="t${i % 4 + 1}" href="#/sim/${p.id}">${critter(['eule', 'dachs', 'fuchs'][i], 48)}<span class="grow"><b lang="de">A1 · ${esc(p.t)}</b><small lang="de">Hören · Lesen · Schreiben · Sprechen</small>${last ? `<small>${esc(T('best'))}: ${Math.max(...ST.sim.filter(s => s.id === p.id).map(s => s.p))}/100</small>` : ''}</span></a>` }).join('')}</div>
   <div class="card mist" dir="ltr" lang="de"><h3>${esc(T('examinfo'))}</h3>
-   <div class="scrollx"><table><tr><th>Teil</th><th>Zeit</th><th>Aufgaben</th></tr><tr><td>Hören</td><td>ca. 20 Min.</td><td>Teil 1–3</td></tr><tr><td>Lesen</td><td>ca. 25 Min.</td><td>Teil 1–3</td></tr><tr><td>Schreiben</td><td>ca. 20 Min.</td><td>Formular + Nachricht</td></tr><tr><td>Sprechen</td><td>ca. 15 Min. (Gruppe)</td><td>Teil 1–3</td></tr></table></div>
-   <p class="small">Goethe: max. 100 Punkte, bestanden ab 60. telc Deutsch A1 = Start Deutsch 1 (gemeinsam mit telc entwickelt; telc zählt 60 Punkte, bestanden ab 36). ÖSD Zertifikat A1: schriftliches Modul (Lesen, Hören, Schreiben) und mündliches Modul (Einzelprüfung, ca. 10 Min.); Module einzeln möglich.</p>
+   ${examInfo()}
    <p class="small"><a href="https://www.goethe.de/ins/de/de/prf/gzsd1.cfm" target="_blank" rel="noopener">goethe.de · Start Deutsch 1</a> · <a href="https://www.goethe.de/de/spr/prf/pes.html" target="_blank" rel="noopener">goethe.de · Prüfungen</a> · <a href="https://www.telc.net" target="_blank" rel="noopener">telc.net</a> · <a href="https://www.osd.at" target="_blank" rel="noopener">osd.at</a></p>
    <p class="small muted">${esc(T('checked', '25.12.2026'))}. ${esc(T('notofficial'))}</p></div>
   <a class="btn alt wide" href="#/pruef">${esc(T('pruef'))}</a></div>`;

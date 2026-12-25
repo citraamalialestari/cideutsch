@@ -57,7 +57,7 @@ function buildBank() {
   }
   /* soal dari materi */
   const lessonQs = (L, type, skill) => L.forEach(l => { (l.ueb || []).forEach((u, i) => add(normLessonQ(u, l, i, type, skill)));
-    (l.fehler || []).forEach((f, i) => { if (!/→/.test(f[0]) && f[1] !== 'richtig!' && type === 'gramm' && !/[„=]/.test(f[0] + f[1])) add({ id: l.id + '-f' + i, kind: 'mc', type: 'fehler', skill: 'grammatik', topic: l.topic || 'aussprache', lv: l.lv || 'A1', q: 'Welche Form ist richtig?', o: [f[1], f[0]], a: 0, ans: f[1], ex: col(f[2]), h: l.hilfe, hk: ['l', l.id], say: /[a-z]/.test(f[1]) && !/[=„]/.test(f[1]) ? f[1] : '' }) }) });
+    (l.fehler || []).forEach((f, i) => { if (!/→/.test(f[0]) && f[1] !== 'richtig!' && type === 'gramm' && !/[„=]/.test(f[0] + f[1])) add({ id: l.id + '-f' + i, kind: 'mc', type: 'fehler', skill: 'grammatik', topic: l.topic || 'aussprache', lv: l.lv || 'A1', q: 'Welche Form ist richtig?', o: [f[1], f[0]], a: 0, ans: f[1], ex: col(f[2]), trk: [l.id, i], h: l.hilfe, hk: ['l', l.id], say: /[a-z]/.test(f[1]) && !/[=„]/.test(f[1]) ? f[1] : '' }) }) });
   if (D.aus) lessonQs(D.aus.map(l => ({ ...l, lv: 'A1', topic: 'aussprache' })), 'aus', 'aussprache');
   if (D.a1) lessonQs(D.a1.map(l => ({ ...l, lv: 'A1' })), 'gramm', 'grammatik');
   /* teks Lesen & Hören */
@@ -126,7 +126,7 @@ function renderQ(q, box, { onAnswer, exam = false } = {}) {
   let done = false; const chosen = [];
   const finish = (ok, given, note) => { if (done) return; done = true; sfx(ok ? 'ok' : 'no');
     $$('button[data-o]', card).forEach((b, i) => { b.disabled = true; if (i === ai) b.classList.add('good') });
-    if (!exam) { const fb = $('[data-fb]', card); fb.innerHTML = `<div class="fb ${ok ? (note ? 'warn' : 'good') : 'bad'}" role="status"><b>${ok ? T('correct') : T('wrong')}</b> ${ok && !note ? '' : `${esc(T('answer'))}: <b>${esc(q.ans || '')}</b>. `}${note ? esc(note) + ' ' : ''}${q.ex || ''} ${q.say && !q.auto ? say1(q.say) : ''}${q.ev ? ` <button class="btn alt sm" data-ev-btn>Zeig im Text</button>` : ''}</div>`;
+    if (!exam) { const fb = $('[data-fb]', card); fb.innerHTML = `<div class="fb ${ok ? (note ? 'warn' : 'good') : 'bad'}" role="status"><b>${ok ? T('correct') : T('wrong')}</b> ${ok && !note ? '' : `${esc(T('answer'))}: <b>${esc(q.ans || '')}</b>. `}${note ? esc(note) + ' ' : ''}${(q.trk ? col(TRL(q.trk[0], 'f', q.trk[1], '')) : '') || q.ex || ''} ${q.say && !q.auto ? say1(q.say) : ''}${q.ev ? ` <button class="btn alt sm" data-ev-btn>Zeig im Text</button>` : ''}</div>`;
       const evb = $('[data-ev-btn]', fb); if (evb) evb.onclick = () => showEv(card, q.ev);
       fritziPop(ok) }
     onAnswer && onAnswer(ok, given) };
