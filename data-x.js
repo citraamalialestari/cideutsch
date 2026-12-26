@@ -368,6 +368,8 @@ Bestanden!|Lulus!|Passed!
 Level 5|Level 5|Level 5
 100 Wörter|100 kata|100 words
 500 Wörter|500 kata|500 words
+1000 Wörter|1000 kata|1000 words
+Alphabet-Profi|Jagoan alfabet|Alphabet pro
 Ein Brief im Wald|Sepucuk surat di hutan|A letter in the forest
 Gleis drei – oder doch nicht?|Jalur tiga – atau bukan?|Platform three – or is it?
 Frau Dachs und die Hausregeln|Bu Dachs dan aturan rumah|Mrs Badger and the house rules

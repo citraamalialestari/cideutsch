@@ -80,7 +80,7 @@ const L2 = (id, en) => CFG.lang === 'id' ? id : en;
 
 /* ---------- data dimuat saat dibutuhkan ---------- */
 const loading = {};
-const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=6'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
+const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=7'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
 const need = (...ns) => Promise.all(ns.map(need1));
 
 /* ---------- pembaca format data (dipakai data-m1, a2, b1, wa2, wb1, ta2, story2, sima2, simb1) ---------- */
@@ -118,7 +118,7 @@ const LVS = ['A1', 'A2', 'B1'];
 const LVD = { A1: ['a1', 'aus', 'wa1', 'ta1', 'm1', 'g'], A2: ['a2', 'wa2', 'ta2', 'g'], B1: ['b1', 'wb1', 'wb1b', 'ta2', 'g'] };
 const lvReady = lv => LVD[lv].every(n => D[n]);
 const needLv = (...l) => need(...l.flatMap(x => LVD[x]));
-const lvChips = (cur = CFG.lv) => `<div class="chips lvc" role="group">${LVS.map(l => `<button class="chip" data-lv="${l}" aria-pressed="${l === cur}">${l}</button>`).join('')}</div>`;
+const lvChips = (cur = CFG.lv) => `<div class="chips seg lvc" style="--n:3" role="group">${LVS.map(l => `<button class="chip" data-lv="${l}" aria-pressed="${l === cur}">${l}</button>`).join('')}</div>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; CFG.lv = b.dataset.lv; saveCfg(); sfx('tap'); const y = scrollY; router(); setTimeout(() => scrollTo(0, y > 400 ? 0 : y), 30) });
 
 /* ---------- suara Jerman ---------- */
