@@ -60,6 +60,27 @@ const PROP = {
   map: () => `<g transform="translate(120 172)"><path d="M-40 -18l26 -6 28 6 26 -6v38l-26 6-28-6-26 6z" fill="#f3e3c3" stroke="#7a5232" stroke-width="3"/><path d="M-14 -24v38M14 -18v38" stroke="#7a5232" stroke-width="2"/><path d="M-30 6q14 -16 26 -4t26 -8" stroke="#c8443c" stroke-width="3" fill="none" stroke-dasharray="4 4"/></g>`,
   bubble: () => `<g><path d="M168 14h52a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10h-30l-12 10 2-10h-12a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#fffaf0" stroke="${FZ.ink}" stroke-width="2.5"/><text x="194" y="41" font-size="14" font-weight="800" text-anchor="middle" font-family="ui-rounded,system-ui" fill="${FZ.ink}">Hallo!</text></g>`
 };
+/* ---------- lemari Fritzi: yang dipakai disimpan di dcf_fzout ---------- */
+let FZOUT = {}; try { FZOUT = JSON.parse(localStorage.getItem('dcf_fzout')) || {} } catch (e) {}
+const WEAR = {
+  hut: {
+    muetze: `<path d="M84 44q4-34 36-34t36 34q-36-12-72 0z" fill="#c8443c"/><path d="M80 42q40-16 80 0v10q-40-15-80 0z" fill="#fffaf0"/><circle cx="120" cy="8" r="9" fill="#fffaf0"/>`,
+    strohhut: `<path d="M66 44q54-26 108 0q-54 14-108 0z" fill="#e2b85a"/><path d="M92 37q2-28 28-28t28 28q-28 9-56 0z" fill="#edcb78"/><path d="M92 33q28 9 56 0v6q-28 9-56 0z" fill="#c8443c"/>`,
+    trachtenhut: `<path d="M74 44q46-18 92 0q-46 12-92 0z" fill="#3f5f3a"/><path d="M92 38q2-24 14-28q14 7 28 0q12 6 14 28q-28 8-56 0z" fill="#4f7748"/><path d="M92 34q28 8 56 0v5q-28 8-56 0z" fill="#e2b85a"/><path d="M144 34q12-12 8-32q-14 10-8 32z" fill="#f6ead0"/>`,
+    barett: `<path d="M80 40q-2-28 44-28q42 2 38 22q-40-8-82 6z" fill="#2f6fb3"/><path d="M122 13q0-8 5-10" stroke="#2f6fb3" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+    kranz: `<path d="M78 48q42-28 84 0" fill="none" stroke="#5f8a4a" stroke-width="8" stroke-linecap="round"/><g fill="#f2a6b8"><circle cx="86" cy="42" r="7"/><circle cx="120" cy="33" r="8"/><circle cx="154" cy="42" r="7"/></g><g fill="#fffaf0"><circle cx="103" cy="36" r="6"/><circle cx="137" cy="36" r="6"/></g><g fill="#e9b949"><circle cx="86" cy="42" r="2.6"/><circle cx="103" cy="36" r="2.4"/><circle cx="120" cy="33" r="3"/><circle cx="137" cy="36" r="2.4"/><circle cx="154" cy="42" r="2.6"/></g>`,
+    krone: `<path d="M92 42V12l14 13 14-19 14 19 14-13v30q-28-9-56 0z" fill="#f2b632" stroke="#9a6a12" stroke-width="2.5" stroke-linejoin="round"/><circle cx="120" cy="28" r="4.5" fill="#c8443c"/><circle cx="103" cy="32" r="3.2" fill="#2f6fb3"/><circle cx="137" cy="32" r="3.2" fill="#2f6fb3"/>`
+  },
+  brille: {
+    rund: `<g fill="#fff" fill-opacity=".18" stroke="#2b2118" stroke-width="3.6"><circle cx="98" cy="88" r="16"/><circle cx="142" cy="88" r="16"/></g><path d="M114 86q6-5 12 0M82 86l-14-4M158 86l14-4" stroke="#2b2118" stroke-width="3.6" fill="none" stroke-linecap="round"/>`,
+    sonne: `<path d="M80 78h36q2 24-17 24t-19-24zM124 78h36q0 24-19 24t-17-24z" fill="#26282e"/><path d="M114 81h12M80 80l-13-3M160 80l13-3" stroke="#26282e" stroke-width="4" stroke-linecap="round"/><path d="M87 84l8-1M131 84l8-1" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`
+  },
+  hals: { rot: ['#c8443c', '#9a2f2a', '#f2b0a8'], blau: ['#2f6fb3', '#1f4f86', '#bcd6f0'], gelb: ['#e2a63a', '#b57d1c', '#fbe7b8'], fliege: 1 },
+  ruecken: {
+    umhang: `<path d="M84 132q-34 60-28 112q64 14 128 0q6-52-28-112z" fill="#8a3a6a"/><path d="M84 132q-34 60-28 112l20 4q0-60 24-112zM156 132q34 60 28 112l-20 4q0-60-24-112z" fill="#6f2c54"/>`,
+    rucksack: `<rect x="66" y="138" width="108" height="92" rx="24" fill="#2f7d7a"/><rect x="56" y="172" width="20" height="44" rx="9" fill="#256462"/><rect x="164" y="172" width="20" height="44" rx="9" fill="#256462"/>`
+  }
+};
 /* ---------- boneka ----------
  s: {e: mata, m: mulut, b: alis, l: sudut lengan kiri, r: sudut lengan kanan, t: miring, j: lompat, tail: 'wag',
      hand: {l:'prop', r:'prop'}, front:[props di depan badan], head:[props di kepala], back:[props latar], under:[props di bawah kaki]} */
@@ -70,13 +91,13 @@ function fritzi(s = {}, size = 220, cls = '') {
   const arm = (side, a) => { const sx = side < 0 ? 86 : 154; return `<g transform="rotate(${side < 0 ? a : -a} ${sx} 150)"><path d="M${sx} 146v44" stroke="${FZ.fur}" stroke-width="19" stroke-linecap="round"/><path d="M${sx} 146v44" stroke="${FZ.furD}" stroke-width="19" stroke-linecap="round" stroke-opacity=".18"/><circle cx="${sx}" cy="196" r="10.5" fill="${FZ.furL}" stroke="${FZ.furD}" stroke-width="2"/></g>` };
   const [lx, ly] = sh(-1, L), [rx, ry] = sh(1, R);
   const hand = (k, x, y) => k && PROP[k] ? PROP[k](x, y) : '';
-  const lift = s.under ? 28 : 0;
+  const lift = s.under ? 28 : 0, W = s.out || FZOUT, hat = !(s.head && s.head.length) && WEAR.hut[W.hut] || '', gls = WEAR.brille[W.brille] || '', bck = WEAR.ruecken[W.ruecken] || '', HC3 = Array.isArray(WEAR.hals[W.hals]) ? WEAR.hals[W.hals] : [FZ.scarf, FZ.scarfD, '#9cc07f'], strap = W.ruecken === 'rucksack' ? '<path d="M88 142q-6 26 0 52M152 142q6 26 0 52" stroke="#256462" stroke-width="8" fill="none" stroke-linecap="round"/>' : '';
   const tail = `<g class="${s.tail === 'wag' && MOTION ? 'ftail' : ''}" style="transform-origin:150px 220px"><path d="M146 226c40 4 74-30 70-80c-3-36-30-62-58-60c-30 2-40 34-20 48c10 7 26 2 28-10" fill="none" stroke="${FZ.furD}" stroke-width="40" stroke-linecap="round"/><path d="M146 226c40 4 74-30 70-80c-3-36-30-62-58-60c-30 2-40 34-20 48c10 7 26 2 28-10" fill="none" stroke="${FZ.fur}" stroke-width="32" stroke-linecap="round"/><path d="M192 120c4 14 2 30-8 44M170 98c12 2 22 10 26 20" fill="none" stroke="${FZ.furL}" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>`;
   const body = `
    <path d="M120 128c-36 0-56 34-56 68c0 30 22 44 56 44s56-14 56-44c0-34-20-68-56-68z" fill="${FZ.fur}"/>
    <path d="M120 150c-20 0-30 22-30 44c0 22 13 34 30 34s30-12 30-34c0-22-10-44-30-44z" fill="${FZ.belly}"/>
    <ellipse cx="98" cy="242" rx="17" ry="9" fill="${FZ.furD}"/><ellipse cx="142" cy="242" rx="17" ry="9" fill="${FZ.furD}"/>`;
-  const scarf = `<path d="M78 134q42 22 84 0l4 14q-46 22-92 0z" fill="${FZ.scarf}"/><path d="M146 142l10 30-14 2-6-28z" fill="${FZ.scarfD}"/><path d="M84 140l2 6M98 146l1 6M112 150v6M128 150v6M142 146l-1 6" stroke="#9cc07f" stroke-width="2.4" stroke-linecap="round"/>`;
+  const scarf = strap + (W.hals === 'fliege' ? `<path d="M120 146l-26-13v26zM120 146l26-13v26z" fill="#c8443c" stroke="#8a2620" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="146" r="6.5" fill="#9a2f2a"/>` : `<path d="M78 134q42 22 84 0l4 14q-46 22-92 0z" fill="${HC3[0]}"/><path d="M146 142l10 30-14 2-6-28z" fill="${HC3[1]}"/><path d="M84 140l2 6M98 146l1 6M112 150v6M128 150v6M142 146l-1 6" stroke="${HC3[2]}" stroke-width="2.4" stroke-linecap="round"/>`);
   const head = `
    <path d="M70 46l-6-34 30 22z" fill="${FZ.fur}"/><path d="M73 40l-3-18 14 12z" fill="${FZ.pink}"/><path d="M64 14q-6-12 0-20q4 10 10 14q-2-12 4-18q2 14 0 24z" fill="${FZ.furD}"/>
    <path d="M170 46l6-34-30 22z" fill="${FZ.fur}"/><path d="M167 40l3-18-14 12z" fill="${FZ.pink}"/><path d="M176 14q6-12 0-20q-4 10-10 14q2-12-4-18q-2 14 0 24z" fill="${FZ.furD}"/>
@@ -88,7 +109,7 @@ function fritzi(s = {}, size = 220, cls = '') {
    <path d="M113 101q7 -5 14 0q-2 7-7 8q-5-1-7-8z" fill="${FZ.ink}"/>${m}`;
   const P = a => (a || []).map(k => PROP[k] ? PROP[k](120, 170) : '').join('');
   const g = `${P(s.back)}<ellipse cx="120" cy="${250 + lift}" rx="${j ? 44 : 64}" ry="7" fill="#2b2118" opacity=".14"/>
-   <g transform="translate(0 ${-j - lift})"><g transform="rotate(${t} 120 240)">${tail}${body}${scarf}${P(s.front)}${L <= 95 ? arm(-1, L) + hand(s.hand && s.hand.l, lx, ly) : ''}${R <= 95 ? arm(1, R) + hand(s.hand && s.hand.r, rx, ry) : ''}${head}${P(s.head)}${L > 95 ? arm(-1, L) + hand(s.hand && s.hand.l, lx, ly) : ''}${R > 95 ? arm(1, R) + hand(s.hand && s.hand.r, rx, ry) : ''}</g></g>${P(s.under)}`;
+   <g transform="translate(0 ${-j - lift})"><g transform="rotate(${t} 120 240)">${tail}${bck}${body}${scarf}${P(s.front)}${L <= 95 ? arm(-1, L) + hand(s.hand && s.hand.l, lx, ly) : ''}${R <= 95 ? arm(1, R) + hand(s.hand && s.hand.r, rx, ry) : ''}${head}${gls}${hat}${P(s.head)}${L > 95 ? arm(-1, L) + hand(s.hand && s.hand.l, lx, ly) : ''}${R > 95 ? arm(1, R) + hand(s.hand && s.hand.r, rx, ry) : ''}</g></g>${P(s.under)}`;
   return `<svg class="fritzi ${cls}" viewBox="0 -24 240 300" width="${size}" height="${size * 1.25}" aria-hidden="true">${g}</svg>`
 }
 /* 24 adegan dengan benda */

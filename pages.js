@@ -4,7 +4,7 @@ const R = {}, TABS = ['home', 'learn', 'practice', 'arena', 'sim', 'progress'];
 const main = () => $('#main');
 let leaveFn = null; const onLeave = f => { leaveFn = f };
 function router() {
-  stopSay(); if (leaveFn) { try { leaveFn() } catch (e) {} leaveFn = null }
+  stopSay(); if (typeof CMB !== 'undefined') CMB = 0; $$('.cmb').forEach(e => e.remove()); if (leaveFn) { try { leaveFn() } catch (e) {} leaveFn = null }
   document.body.classList.remove('exam'); $('.pop') && $('.pop').remove(); $('.cele') && $('.cele').remove();
   const h = decodeURIComponent(location.hash.slice(1) || '/'), [path, qs] = h.split('?'), parts = path.split('/').filter(Boolean), name = parts[0] || 'home';
   const fn = R[name] || R.home, m = main(); m.innerHTML = ''; document.body.classList.toggle('sub', !TABS.includes(name) || (name === 'sim' && parts.length > 1));
@@ -24,11 +24,11 @@ const allLessons = () => [...(D.aus || []), ...LVS.flatMap(lvLessons)];
 const lvOf = id => id.startsWith('a2') ? 'A2' : id.startsWith('b1') ? 'B1' : 'A1';
 const lessonById = id => allLessons().find(l => l.id === id);
 function trail(L, cur) {
-  const RH = 104, xs = [50, 72, 50, 28], H = L.length * RH + 30, pts = L.map((l, i) => [xs[i % 4], 50 + i * RH]);
+  const RH = 116, xs = [50, 72, 50, 28], H = L.length * RH + 30, pts = L.map((l, i) => [xs[i % 4], 50 + i * RH]);
   let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` C${x0} ${y0 + RH / 2} ${x1} ${y1 - RH / 2} ${x1} ${y1}` }
   const deco = [critter('schnecke', 34), THINGSVG('pilz'), THINGSVG('eichel'), `<svg width="40" height="48" viewBox="0 0 40 48"><rect x="17" y="30" width="6" height="16" fill="#6a4a30"/><circle cx="20" cy="22" r="16" fill="#7aa36a"/><circle cx="14" cy="18" r="3" fill="#d6463c"/><circle cx="25" cy="26" r="3" fill="#d6463c"/></svg>`];
   return `<div class="trail" style="height:${H}px"><svg class="tr" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" stroke="#e7d2a8" stroke-width="30" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${d}" stroke="#f6e8c8" stroke-width="12" stroke-dasharray="1 26" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
-  ${L.map((l, i) => { const [x, y] = pts[i], st = ST.less[l.id] ? 'done' : cur && cur.id === l.id ? 'next' : '', side = x <= 50 ? 'r' : 'l'; return `<a class="tn ${st} ${side}" href="#/lesson/${l.id}" style="left:${x}%;top:${y}px"><span class="st2">${ST.less[l.id] ? '✓' : i + 1}</span><span class="lb"><span lang="de">${esc(l.t)}</span><small>${esc(LT(l).sub || '')}</small></span>${st === 'next' ? `<span class="mf ${side}">${scene('hallo', 58)}</span>` : ''}</a>` }).join('')}
+  ${L.map((l, i) => { const [x, y] = pts[i]; if (l.boss) { const s = l.boss, w = ST.boss[s.id], op = secDone(s); return `<a class="tn boss ${w ? 'done' : op ? 'next' : 'shut'} ${x <= 50 ? 'r' : 'l'}" href="#/boss/${s.id}" style="left:${x}%;top:${y}px"><span class="st2">${bossSVG(s.k, 52)}</span><span class="lb"><span lang="de">${esc(s.n)}</span><small>${w ? '♥'.repeat(w) : esc(op ? L2('Siap dilawan!', 'Ready to fight!') : L2('Bos bagian ini', 'Boss of this section'))}</small></span></a>` } const st = ST.less[l.id] ? 'done' : cur && cur.id === l.id ? 'next' : '', side = x <= 50 ? 'r' : 'l'; return `<a class="tn ${st} ${side}" href="#/lesson/${l.id}" style="left:${x}%;top:${y}px"><span class="st2">${ST.less[l.id] ? '✓' : l.no || i + 1}</span><span class="lb"><span lang="de">${esc(l.t)}</span><small>${esc(LT(l).sub || '')}</small></span>${st === 'next' ? `<span class="mf ${side}">${scene('hallo', 58)}</span>` : ''}</a>` }).join('')}
   ${L.map((_, i) => i % 3 === 1 ? `<span class="deco" style="left:${xs[i % 4] > 50 ? 84 : 4}%;top:${50 + i * RH - 24}px">${deco[i % deco.length]}</span>` : '').join('')}</div>` }
 const THINGSVG = k => `<svg width="34" height="34" viewBox="0 0 120 120">${THING[k] || ''}</svg>`;
 /* materi berikutnya: mulai dari level yang dipilih, lalu level di atasnya */
@@ -41,23 +41,25 @@ function avaHTML(sz = 52) { return `<span class="ava" style="width:${sz}px;heigh
 /* ---------- Beranda ---------- */
 const MISI = { q: 'igel', ok: 'hase', hoer: 'eule', less: 'dachs', game: 'fuchs', wort: 'maus' };
 R.home = async m => {
-  await need('a1', 'a2', 'b1', 'aus', 'story', 'story2'); storyAll(); const dp = daypart(), nl = nextLesson(), ti = (new Date().getDate() + new Date().getMonth()) % TIPS.length, tip = TIPS[ti];
+  guardStreak(); await need('a1', 'a2', 'b1', 'aus', 'story', 'story2'); storyAll(); const dp = daypart(), nl = nextLesson(), ti = (new Date().getDate() + new Date().getMonth()) % TIPS.length, tip = TIPS[ti];
   const lv = level(), mis = todayMissions(), ch = (D.story || []).find(c => !ST.story[c.id]) || D.story[0], xg = CFG.xpGoal || 50, xt = xpToday();
   const plan = LS.get('plan', null), wk = plan ? Math.min(plan.w, Math.floor((Date.now() - plan.start) / 6048e5) + 1) : 0;
   const planItems = plan ? planWeek(plan, wk) : [];
-  m.innerHTML = `<div class="hero ${dp}">${vista(dp, 400, { branchY: 262, fz: pick(['hallo', 'eichel', 'lesen', 'kakao']), fzW: 124, fzX: 318 })}
+  m.innerHTML = `<div class="hero ${dp}">${vista(dp, 400, { branchY: 262, fz: pick(MOODS[mood()]), fzW: 124, fzX: 318 })}
    <div class="hi"><h1 lang="de">${GREET[dp]}${CFG.name ? ',<br>' + esc(CFG.name) : ''}!<small>${esc(T('dailygoal', xt, xg))}</small></h1><a href="#/profile" aria-label="${esc(T('profile'))}">${avaHTML(56)}</a></div>
-   <button class="bubble" data-say="${esc(tip[0])}" lang="de">${esc(tip[0])} ${ICO.vol.replace('<svg ', '<svg width="16" height="16" style="vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2" ')}${CFG.hilfe ? `<small dir="auto" lang="${CFG.lang}">${esc(T('tip' + ti))}</small>` : ''}</button></div>
+   <button class="bubble" data-say="${esc(tip[0])}" lang="de">${esc(tip[0])} ${ICO.vol.replace('<svg ', '<svg width="16" height="16" style="vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2" ')}${CFG.hilfe ? `<small dir="auto" lang="${CFG.lang}">${esc(T('tip' + ti))}</small>` : ''}</button><button class="pokeh" data-pokeh aria-label="Fritzi"></button></div>
   <div class="wrap">
    <div class="board"><div><b>${streak()}</b><small>${esc(T('streak'))}</small></div><div><b>${today()}</b><small>${esc(T('qtoday'))}</small></div><div><b>${lv.l}</b><small>${esc(T('xplevel', '')).trim()}</small></div></div>
+   ${homePlay()}
    ${nl ? `<a class="cont" href="#/lesson/${nl.id}"><div class="grow"><small>${esc(T('contlearn'))} · ${nl.id.startsWith('aus') ? 'Aussprache' : lvOf(nl.id)}</small><h3 lang="de">${esc(nl.t)}</h3><small style="display:block;margin:-4px 0 8px">${esc(LT(nl).sub || '')}</small><span class="btn sm">${esc(T('open'))}</span></div>${SPROUT}</a>` : ''}
    <div class="card"><h3>${esc(T('missions'))}</h3>${mis.map(([k, n, lab]) => { const v = Math.min(n, misVal(k)); return `<div class="mis">${critter(MISI[k] || 'igel', 46)}<div class="grow"><b>${v >= n ? '✓ ' : ''}${esc(T(lab))}</b>${bar(v, n)}</div><span class="n">${v}/${n}</span></div>` }).join('')}
-    <div class="mis">${scene('eichel', 46)}<div class="grow"><b>XP</b>${bar(xt, xg, 'var(--honey)')}</div><span class="n">${xt}/${xg}</span></div></div>
+    <div class="mis">${scene('eichel', 46)}<div class="grow"><b>XP</b>${bar(xt, xg, 'var(--honey)')}</div><span class="n">${xt}/${xg}</span></div>${chestHTML()}</div>
    ${ch ? `<a class="storyc" href="#/story/${ch.id}"><div class="grow"><small>${esc(T('story'))} · ${Object.keys(ST.story).length}/${D.story.length} ${esc(T('chapter'))}</small><h3 lang="de">Fritzis Reise: ${esc(ch.t)}</h3>${X(ch.t) ? `<small style="display:block;margin:-4px 0 8px">${esc(X(ch.t))}</small>` : ''}<span class="btn sm">${esc(T('open'))}</span></div>${ENVELOPE}</a>` : ''}
    <div class="card"><h3>${esc(T('plantoday'))}</h3>${plan ? `<p class="muted small">${esc(T('weeks', plan.w))} · ${wk}/${plan.w}</p>${planItems.map(i => `<a class="li" href="${i.href}" style="margin:6px 0;box-shadow:none"><span>${i.done ? '✓' : '○'}</span><span class="grow"><span lang="de">${esc(i.t)}</span>${i.s ? `<small class="tx">${esc(i.s)}</small>` : ''}</span></a>`).join('')}` : `<p class="muted">${esc(T('plansub'))}</p>`}<a class="btn alt sm" href="#/plan">${esc(T('plan'))}</a></div>
    <h2>${esc(T('shortcuts'))}</h2>
-   <div class="stiles">${[['#/abc', 'Das Alphabet', 'baer', 't2', L2('alfabet & cara baca', 'letters & reading')], ['#/words', 'Wortschatz', 'hase', 't1'], ['#/text/hoeren', 'Hören', 'eule', 't3'], ['#/text/lesen', 'Lesen', 'dachs', 't4'], ['#/schreiben', 'Schreiben', 'bleistift', 't1'], ['#/pruef', T('pruef'), 'uhr', 't3', L2('daftar periksa & tips', 'checklist & tips')], ['#/quiz?t=wrong', T('mistakes'), 'schnecke', 't4', nQ(Object.keys(ST.wrong).length)], ['#/forest', T('forest'), 'reh', 't2', L2('pohon & progresmu', 'your trees & progress')]].map(([h, t, c, k, u]) => `<a class="${k}" href="${h}"><i>${CR[c] ? critter(c, 54) : scene(c, 54)}</i><b>${esc(t)}</b><small class="tx">${esc(u || X(t) || '')}</small></a>`).join('')}</div>
+   <div class="stiles">${[['#/abc', 'Das Alphabet', 'baer', 't2', L2('alfabet & cara baca', 'letters & reading')], ['#/words', 'Wortschatz', 'hase', 't1'], ['#/text/hoeren', 'Hören', 'eule', 't3'], ['#/text/lesen', 'Lesen', 'dachs', 't4'], ['#/schreiben', 'Schreiben', 'bleistift', 't1'], ['#/pruef', T('pruef'), 'uhr', 't3', L2('daftar periksa & tips', 'checklist & tips')], ['#/quiz?t=wrong', T('mistakes'), 'schnecke', 't4', nQ(Object.keys(ST.wrong).length)], ['#/forest', T('forest'), 'reh', 't2', L2('pohon & progresmu', 'your trees & progress')], ['#/chat', 'Chat', 'hallo', 't3', L2('ngobrol dengan Fritzi', 'talk to Fritzi')], ['#/sprechen', 'Sprechen', 'fuchs', 't1']].map(([h, t, c, k, u]) => `<a class="${k}" href="${h}"><i>${CR[c] ? critter(c, 54) : scene(c, 54)}</i><b>${esc(t)}</b><small class="tx">${esc(u || X(t) || '')}</small></a>`).join('')}</div>
   </div>`;
+  $('[data-pokeh]', m).onclick = () => pokeHome($('.hero', m));
 };
 /* ---------- Belajar ---------- */
 const wcountLv = lv => new Set(words(lv).map(x => x.w)).size;
@@ -76,12 +78,13 @@ R.learn = async m => {
    ${row('t4', '#/text/lesen', critter('dachs', 46), 'Lesen', `${lv} · ${textsOf('lesen', lv).length} ${esc(T('texts'))}`)}
    ${row('t2', '#/schreiben', scene('bleistift', 46), 'Schreiben', `${lv} · ${nS} ${esc(T('task'))}`)}
    ${row('t3', '#/sprechen', critter('fuchs', 46), 'Sprechen', `${lv} · Teil 1–3`)}
+   ${row('t2', '#/chat', scene('hallo', 46), 'Chat mit Fritzi', `${lv} · 4 ${esc(L2('obrolan', 'chats'))}`)}
    ${row('t1', '#/landes', critter('reh', 46), 'Landeskunde', 'D · A · CH')}
    ${row('t4', '#/story', scene('koffer', 46), 'Fritzis Reise', `${D.story.length} ${esc(T('chapter'))}`)}
    <a href="#/placement">${scene('lupe', 46)}<span class="grow"><b>${esc(T('placement'))}</b><small>${ST.place && lessonById(ST.place) ? esc(T('placeres', lessonById(ST.place).t)) : '20 ' + esc(T('questions')) + ' · A1–B1'}</small></span></a>
   </div>
   <h2>${esc(T('path'))} · ${lv}</h2>
-  ${trail(A, nl)}</div>`;
+  ${trail(SECT.filter(s => s.lv === lv).flatMap(s => [...A.slice(s.a - 1, s.b).map((l, j) => ({ ...l, no: s.a + j })), { id: s.id, boss: s }]), nl)}</div>`;
 };
 R.aus = async m => { await need('a1', 'aus', 'm1'); m.innerHTML = topbar('Aussprache', '#/learn') + `<div class="wrap">${head2('Aussprache', L2('Bunyi, huruf, intonasi', 'Sounds, letters, melody'), 'musik')}${abcCard()}<h2>${esc(T('lessons'))}</h2>${trail(D.aus, D.aus.find(l => !ST.less[l.id]))}</div>` };
 /* ---------- Alfabet & cara baca ---------- */
@@ -178,7 +181,7 @@ const BADGES = [
   ['g1', 'Erstes Spiel', 'konfetti', () => Object.keys(ST.games).length >= 1], ['g8', 'Arena-Profi', 'pokal', () => Object.keys(ST.games).length >= 8], ['g14', 'Alle 14 Spiele', 'pokal', () => Object.keys(ST.games).length >= 14],
   ['st1', 'Der Brief', 'brief', () => !!ST.story[1]], ['st4', 'Fritzi in Freiburg', 'karte', () => [1, 2, 3, 4].every(i => ST.story[i])], ['st10', 'Ende gut, alles gut', 'koffer', () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every(i => ST.story[i])],
   ['sim1', 'Erste Simulation', 'uhr', () => ST.sim.length >= 1], ['simok', 'Bestanden!', 'pokal', () => ST.sim.some(s => s.p >= 60)],
-  ['oak10', '10 Fehler gemeistert', 'sprossling', () => (ST.oaks || 0) >= 10], ['lv5', 'Level 5', 'herzen', () => level().l >= 5], ['w100', '100 Wörter', 'karte', () => Object.keys(ST.wseen || {}).length >= 100], ['w500', '500 Wörter', 'lesen', () => Object.keys(ST.wseen || {}).length >= 500], ['w1000', '1000 Wörter', 'pokal', () => Object.keys(ST.wseen || {}).length >= 1000], ['abc', 'Alphabet-Profi', 'musik', () => LS.get('abcok', 0) > 0]
+  ['oak10', '10 Fehler gemeistert', 'sprossling', () => (ST.oaks || 0) >= 10], ['lv5', 'Level 5', 'herzen', () => level().l >= 5], ['w100', '100 Wörter', 'karte', () => Object.keys(ST.wseen || {}).length >= 100], ['w500', '500 Wörter', 'lesen', () => Object.keys(ST.wseen || {}).length >= 500], ['w1000', '1000 Wörter', 'pokal', () => Object.keys(ST.wseen || {}).length >= 1000], ['boss1', 'Erster Boss', 'stirnband', () => Object.keys(ST.boss).length >= 1], ['bossx', 'Ganz Deutschland', 'karte', () => Object.keys(ST.boss).length >= 15], ['chat4', 'Plaudertasche', 'hallo', () => Object.keys(ST.chat).length >= 4], ['abc', 'Alphabet-Profi', 'musik', () => LS.get('abcok', 0) > 0]
 ];
 const sumStat = () => Object.values(ST.stat).reduce((a, s) => [a[0] + s[0], a[1] + s[1]], [0, 0]);
 function checkBadges() { for (const [id, n, , f] of BADGES) { if (!ST.badges[id] && f()) { ST.badges[id] = dkey(); toast(T('newbadge', XO(n))); addXP(10) } } later() }

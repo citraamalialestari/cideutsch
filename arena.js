@@ -65,11 +65,11 @@ const GAME = {
     runSet(box, qs, { onEnd: (ok, n) => gameEnd(k, ok, ok, n, ok * 3 + 5) })
   },
   /* Reh: hat atau ist? 60 detik */
-  aux(box, k) { const two = AUX2(); const V = shuffle(words().filter(x => x.typ === 'v' && !two.has(x.w.split(' ').pop()) && /^(hat|ist) /.test(x.pf))); const s = V.filter(x => /^ist/.test(x.pf)), h = V.filter(x => /^hat/.test(x.pf)), L = []; while (L.length < 90 && (s.length || h.length)) L.push(Math.random() < .45 && s.length ? s.pop() : h.pop() || s.pop());
-    sprint60(box, k, L.filter(Boolean), x => ({ big: x.w, sub: WM(x), o: ['hat', 'ist'], a: x.pf.split(' ')[0], fix: 'er ' + x.pf, rec: { id: 'pf:' + x.w, skill: 'grammatik', topic: 'verben', q: `Perfekt: ${x.w}`, ans: x.pf } })) },
+  aux(box, k, opt) { const two = AUX2(); const V = shuffle(words().filter(x => x.typ === 'v' && !two.has(x.w.split(' ').pop()) && /^(hat|ist) /.test(x.pf))); const s = V.filter(x => /^ist/.test(x.pf)), h = V.filter(x => /^hat/.test(x.pf)), L = []; while (L.length < 90 && (s.length || h.length)) L.push(Math.random() < .45 && s.length ? s.pop() : h.pop() || s.pop());
+    sprint60(box, k, L.filter(Boolean), x => ({ big: x.w, sub: WM(x), o: ['hat', 'ist'], a: x.pf.split(' ')[0], fix: 'er ' + x.pf, rec: { id: 'pf:' + x.w, skill: 'grammatik', topic: 'verben', q: `Perfekt: ${x.w}`, ans: x.pf } }), opt) },
   /* Waschbär: arti -> kata Jerman, 60 detik */
-  sprint(box, k) { const W = shuffle(words().filter((x, i, a) => a.findIndex(z => z.w === x.w) === i)), lab = x => x.typ === 'n' ? nounFull(x) : x.w;
-    sprint60(box, k, W.slice(0, 90), x => { const m = WM(x), d = shuffle(W.filter(z => z.typ === x.typ && z.w !== x.w && WM(z) !== m && !WM(z).split(/, | \/ /).some(p => m.split(/, | \/ /).includes(p)))).slice(0, 2); return { big: m, small: 1, o: shuffle([x, ...d].map(lab)), a: lab(x), fix: lab(x) + ' = ' + m, col: 1, rec: { id: 'hw:' + x.w, skill: 'wortschatz', topic: x.th, q: m, ans: lab(x) } } }) },
+  sprint(box, k, opt) { const W = shuffle(words().filter((x, i, a) => a.findIndex(z => z.w === x.w) === i)), lab = x => x.typ === 'n' ? nounFull(x) : x.w;
+    sprint60(box, k, W.slice(0, 90), x => { const m = WM(x), d = shuffle(W.filter(z => z.typ === x.typ && z.w !== x.w && WM(z) !== m && !WM(z).split(/, | \/ /).some(p => m.split(/, | \/ /).includes(p)))).slice(0, 2); return { big: m, small: 1, o: shuffle([x, ...d].map(lab)), a: lab(x), fix: lab(x) + ' = ' + m, col: 1, rec: { id: 'hw:' + x.w, skill: 'wortschatz', topic: x.th, q: m, ans: lab(x) } } }, opt) },
   /* Maulwurf: kasus */
   faelle(box, k) {
     const N = shuffle(words().filter(x => x.typ === 'n' && x.art !== 'pl' && !/[ -]/.test(x.w) && !(x.art === 'der' && /^(.+)(n|en)$/.test(x.pl) && x.pl.startsWith(x.w)) && !/^(Deutsche|Erwachsene|Angestellte|Verwandte|Bekannte|Jugendliche|Kranke|Arbeitslose|Beamte)/.test(x.w)));
@@ -90,9 +90,9 @@ const GAME = {
   }
 };
 /* permainan 60 detik dengan pilihan cepat */
-function sprint60(box, k, L, mk) {
-  let i = 0, sc = 0, n = 0, left = 60, run = false, iv, q; if (!L.length) return;
-  box.innerHTML = `<div class="card" style="text-align:center"><div class="row" style="justify-content:space-between"><span class="timer" data-t>01:00</span><b data-s>0</b></div><div class="big" data-w style="font-size:30px;margin:18px 0 4px;min-height:44px">…</div><p class="qm" data-m dir="auto"></p><div class="opts" data-o dir="ltr" lang="de"></div><div data-fb class="small" style="min-height:24px;margin-top:10px" dir="auto"></div><button class="btn wide" data-go style="margin-top:8px">${esc(T('start'))}</button></div>`;
+function sprint60(box, k, L, mk, { secs = 60, onEnd } = {}) {
+  let i = 0, sc = 0, n = 0, left = secs, run = false, iv, q; if (!L.length) return;
+  box.innerHTML = `<div class="card" style="text-align:center"><div class="row" style="justify-content:space-between"><span class="timer" data-t>${mmss(secs)}</span><b data-s>0</b></div><div class="big" data-w style="font-size:30px;margin:18px 0 4px;min-height:44px">…</div><p class="qm" data-m dir="auto"></p><div class="opts" data-o dir="ltr" lang="de"></div><div data-fb class="small" style="min-height:24px;margin-top:10px" dir="auto"></div><button class="btn wide" data-go style="margin-top:8px">${esc(T('start'))}</button></div>`;
   const show = () => { q = mk(L[i % L.length]); const W = $('[data-w]', box); W.textContent = q.big; W.style.fontSize = q.small ? '24px' : '30px'; $('[data-m]', box).textContent = q.sub || ''; $('[data-o]', box).innerHTML = q.o.map(o => `<button class="opt" data-a="${esc(o)}" style="text-align:center;font-weight:800">${esc(o)}</button>`).join(''); $$('[data-a]', box).forEach(b => b.onclick = () => { if (!run) return; const ok = b.dataset.a === q.a; n++; if (ok) { sc++; sfx('ok') } else sfx('no'); $('[data-fb]', box).textContent = (ok ? '✓ ' : '✗ ') + q.fix; $('[data-s]', box).textContent = sc; record(q.rec, ok, b.dataset.a); i++; show() }) };
-  $('[data-go]', box).onclick = e => { e.target.remove(); run = true; show(); iv = setInterval(() => { left--; $('[data-t]', box).textContent = mmss(left); if (left <= 0) { clearInterval(iv); run = false; gameEnd(k, sc, sc, n, sc * 2 + 5) } }, 1000); onLeave(() => clearInterval(iv)) }
+  $('[data-go]', box).onclick = e => { e.target.remove(); run = true; show(); iv = setInterval(() => { left--; $('[data-t]', box).textContent = mmss(left); if (left <= 0) { clearInterval(iv); run = false; onEnd ? onEnd(sc, n) : gameEnd(k, sc, sc, n, sc * 2 + 5) } }, 1000); onLeave(() => clearInterval(iv)) }
 }

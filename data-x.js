@@ -369,6 +369,11 @@ Level 5|Level 5|Level 5
 100 Wörter|100 kata|100 words
 500 Wörter|500 kata|500 words
 1000 Wörter|1000 kata|1000 words
+Erster Boss|Bos pertama|First boss
+Ganz Deutschland|Keliling Jerman|All over Germany
+Plaudertasche|Jago ngobrol|Chatterbox
+Chat|Obrolan|Chat
+Chat mit Fritzi|Ngobrol dengan Fritzi|Chat with Fritzi
 Alphabet-Profi|Jagoan alfabet|Alphabet pro
 Ein Brief im Wald|Sepucuk surat di hutan|A letter in the forest
 Gleis drei – oder doch nicht?|Jalur tiga – atau bukan?|Platform three – or is it?

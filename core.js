@@ -80,7 +80,7 @@ const L2 = (id, en) => CFG.lang === 'id' ? id : en;
 
 /* ---------- data dimuat saat dibutuhkan ---------- */
 const loading = {};
-const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=8'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
+const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=9'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
 const need = (...ns) => Promise.all(ns.map(need1));
 
 /* ---------- pembaca format data (dipakai data-m1, a2, b1, wa2, wb1, ta2, story2, sima2, simb1) ---------- */
@@ -188,15 +188,17 @@ for (const k of ['log', 'sim']) if (!Array.isArray(ST[k])) ST[k] = [];
 let flushT; const flush = () => { clearTimeout(flushT); LS.set('st', ST) }, later = () => { clearTimeout(flushT); flushT = setTimeout(flush, 300) };
 addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush() });
 const today = () => ST.days[dkey()] || 0;
-function streak() { let n = 0; const d = new Date(); if (!ST.days[dkey(d)]) d.setDate(d.getDate() - 1); while (ST.days[dkey(d)]) { n++; d.setDate(d.getDate() - 1) } return n }
+/* hari yang diselamatkan pelindung (ST.frz) menyambung streak tanpa ikut dihitung */
+function streak() { let n = 0; const d = new Date(), fz = ST.frz || {}; if (!ST.days[dkey(d)]) d.setDate(d.getDate() - 1); while (ST.days[dkey(d)] || fz[dkey(d)]) { if (ST.days[dkey(d)]) n++; d.setDate(d.getDate() - 1) } return n }
 const xpToday = () => (ST.xpd && ST.xpd[dkey()]) || 0;
-function addXP(n) { ST.xp += n; ST.xpd = ST.xpd || {}; ST.xpd[dkey()] = (ST.xpd[dkey()] || 0) + n; later() }
+function addXP(n) { const l0 = level().l; ST.xp += n; if (level().l > l0 && window.levelUp) levelUp(level().l); ST.xpd = ST.xpd || {}; ST.xpd[dkey()] = (ST.xpd[dkey()] || 0) + n; later() }
 const level = () => { let l = 1, need = 100, x = ST.xp; while (x >= need) { x -= need; l++; need = Math.round(need * 1.18) } return { l, x, need } };
 /* rekam satu jawaban. q: {id, skill, topic, q, a, ex, gen} */
 function record(q, ok, given = '', why = '') {
   const s = q.skill || 'grammatik', t = ST.stat[s] || (ST.stat[s] = [0, 0]); t[0] += ok ? 1 : 0; t[1]++;
   if (q.topic) { const p = ST.topic[q.topic] || (ST.topic[q.topic] = [0, 0]); p[0] += ok ? 1 : 0; p[1]++ }
-  ST.days[dkey()] = (ST.days[dkey()] || 0) + 1;
+  const first = !ST.days[dkey()]; if (first && window.guardStreak) guardStreak();
+  ST.days[dkey()] = (ST.days[dkey()] || 0) + 1; if (first && window.dayStarted) dayStarted(); if (window.combo) combo(ok);
   if (q.id && !q.gen) { ST.done[q.id] = 1; if (ok) { if (ST.wrong[q.id]) { ST.oaks = (ST.oaks || 0) + 1; delete ST.wrong[q.id] } } else ST.wrong[q.id] = (ST.wrong[q.id] || 0) + 1 }
   if (!ok) { ST.log.unshift({ d: dkey(), id: q.id || '', s, q: strip(q.q).slice(0, 200), m: String(given).slice(0, 100), a: strip(q.ans || '').slice(0, 140), e: strip(window.exOf ? exOf(q) : q.ex || '').slice(0, 240), n: why }); ST.log.length = Math.min(ST.log.length, 300) }
   addXP(ok ? 3 : 1); mission('q', 1); if (ok) mission('ok', 1); if (q.skill === 'hoeren' && ok) mission('hoer', 1);

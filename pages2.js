@@ -190,7 +190,7 @@ R.profile = m => {
    <div class="row" style="margin-top:10px"><button class="btn" data-tv>${ICO.vol} ${esc(T('testvoice'))}</button></div>${vs.length ? '' : `<p class="small muted">${esc(T('voicetip'))}</p>`}<p class="small muted">${vs.length} Deutsch</p></div>
   <div class="card">${tog('hilfe', T('hilfeon'))}${tog('sfx', T('sfxon'))}${tog('wald', T('waldon'))}</div>
   <div class="card"><div class="row"><button class="btn alt" data-bk>${esc(T('backup'))}</button><label class="btn alt">${esc(T('restore'))}<input type="file" accept=".json,application/json" data-rs hidden></label></div><button class="btn rust wide" data-reset style="margin-top:12px">${esc(T('reset'))}</button></div>
-  <p class="small muted" style="text-align:center">Deutsch Cifocus · v2.1 · A1–B1 · ${esc(T('notofficial'))}</p></div>`;
+  <p class="small muted" style="text-align:center">Deutsch Cifocus · v2.2 · A1–B1 · ${esc(T('notofficial'))}</p></div>`;
   $('[data-name]', m).onchange = e => { CFG.name = e.target.value.trim().slice(0, 24); saveCfg() };
   $('[data-ph]', m).onchange = e => cropPhoto(e.target.files[0]); const np = $('[data-noph]', m); if (np) np.onclick = () => { CFG.photo = ''; saveCfg(); router() };
   $$('[data-av]', m).forEach(b => b.onclick = () => { CFG.ava = b.dataset.av; CFG.photo = ''; saveCfg(); router() });
