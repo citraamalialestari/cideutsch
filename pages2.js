@@ -164,8 +164,8 @@ R.forest = m => {
   let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; let g = ''; const P = VPAL[daypart()];
   const items = []; for (let i = 0; i < trees; i++) items.push(['t', 14 + r() * 372, 330 + r() * 120]); for (let i = 0; i < oaks; i++) items.push(['o', 14 + r() * 372, 335 + r() * 115]); for (let i = 0; i < fl; i++) items.push(['f', 10 + r() * 380, 360 + r() * 100]); for (let i = 0; i < mush; i++) items.push(['m', 10 + r() * 380, 360 + r() * 100]);
   items.sort((a, b) => a[2] - b[2]).forEach(([k, x, y]) => { const sc = .45 + (y - 320) / 200; g += k === 't' ? vPine(x, y, sc, P.tree[Math.floor(x) % 2]) : k === 'o' ? vRound(x, y, sc * .8, P.tree[2 + Math.floor(x) % 2], P.trunk) : k === 'f' ? `<g transform="translate(${x},${y})"><path d="M0 0v-12" stroke="#5f8a4a" stroke-width="2"/><circle cy="-14" r="5" fill="${['#e88aa0', '#f2c14e', '#b49ae0', '#f39a6b'][Math.floor(x) % 4]}"/><circle cy="-14" r="2" fill="#fff6d8"/></g>` : vShroom(x, y, .9) });
-  const ani = Object.keys(ST.badges).slice(0, an).map((_, i) => `<g transform="translate(${8 + i * 32},${420 - (i % 2) * 14}) scale(.3)">${CR[THC[i % THC.length]]}</g>`).join('');
-  m.innerHTML = topbar(T('forest'), '#/progress') + `<div class="wrap">${head2(T('forest'), T('forestsub'), 'reh', 'hc1')}<div class="forestv">${vista(daypart(), 470, { fz: false, haus: false, seed: 5 })}<svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}${ani}</svg></div>
+  const ani = Object.keys(ST.badges).slice(0, an).map((_, i) => `<g transform="translate(${8 + i * 32},${420 - (i % 2) * 14}) scale(.3)"><g style="${CDLY()}">${crBody(THC[i % THC.length])}</g></g>`).join('');
+  m.innerHTML = topbar(T('forest'), '#/progress') + `<div class="wrap">${head2(T('forest'), T('forestsub'), 'sprossling', 'hc1')}<div class="forestv">${vista(daypart(), 470, { fz: false, haus: false, seed: 5 })}<svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}${ani}</svg></div>
    ${trees + fl + mush === 0 ? `<div class="card" style="text-align:center">${scene('sprossling', 110)}<p>${esc(T('forestsub'))}</p></div>` : ''}
    <div class="grid2 five">${[[trees, T('trees')], [fl, T('flowers')], [mush, T('mushrooms')], [an, T('animals')], [oaks, T('oaks')]].map(([n, t]) => `<div class="card" style="text-align:center;padding:10px"><b style="font-size:26px">${n}</b><br><small>${esc(t)}</small></div>`).join('')}</div></div>`;
 };
@@ -174,7 +174,7 @@ const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
 R.profile = m => {
   const vs = (VO || []).slice().sort((a, b) => a.name.localeCompare(b.name)), vopt = g => `<option value="">Auto</option>` + vs.map(v => `<option value="${esc(v.voiceURI)}" ${CFG['v' + g] === v.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(vlang(v))})</option>`).join('');
   const chip = (k, v, lab) => `<button class="chip" data-c="${k}" data-v="${v}" aria-pressed="${String(CFG[k]) === String(v)}">${esc(lab)}</button>`, tog = (k, lab) => `<label class="row" style="justify-content:space-between;align-items:center;min-height:44px"><span>${esc(lab)}</span><input type="checkbox" data-tg="${k}" ${CFG[k] ? 'checked' : ''} style="width:26px;height:26px"></label>`;
-  m.innerHTML = topbar(T('profile'), '#/') + `<div class="wrap">${head2(T('profile'), '', 'maus', 'hc5')}
+  m.innerHTML = topbar(T('profile'), '#/') + `<div class="wrap">${head2(T('profile'), '', 'herzen', 'hc5')}
   <div class="card pav" style="text-align:center">${avaHTML(96)}<div style="margin-top:10px"><input data-name value="${esc(CFG.name)}" placeholder="${esc(T('yourname'))}" maxlength="24" style="text-align:center;width:100%" aria-label="${esc(T('name'))}"></div><p class="muted small">${esc(T('xplevel', level().l))} · ${ST.xp} XP</p>
    <label class="btn alt sm">${esc(T('upload'))}<input type="file" accept="image/*" data-ph hidden></label>${CFG.photo ? ` <button class="btn alt sm" data-noph>✕ ${esc(T('photo'))}</button>` : ''}</div>
   <div class="card"><h3>${esc(T('avatar'))}</h3><div class="avas">${AVATARS.map(a => `<button data-av="${a}" aria-pressed="${!CFG.photo && CFG.ava === a}" aria-label="${a}">${avatarSVG(a, 52)}</button>`).join('')}</div></div>
@@ -190,7 +190,7 @@ R.profile = m => {
    <div class="row" style="margin-top:10px"><button class="btn" data-tv>${ICO.vol} ${esc(T('testvoice'))}</button></div>${vs.length ? '' : `<p class="small muted">${esc(T('voicetip'))}</p>`}<p class="small muted">${vs.length} Deutsch</p></div>
   <div class="card">${tog('hilfe', T('hilfeon'))}${tog('sfx', T('sfxon'))}${tog('wald', T('waldon'))}</div>
   <div class="card"><div class="row"><button class="btn alt" data-bk>${esc(T('backup'))}</button><label class="btn alt">${esc(T('restore'))}<input type="file" accept=".json,application/json" data-rs hidden></label></div><button class="btn rust wide" data-reset style="margin-top:12px">${esc(T('reset'))}</button></div>
-  <p class="small muted" style="text-align:center">Deutsch Cifocus · v2.2 · A1–B1 · ${esc(T('notofficial'))}</p></div>`;
+  <p class="small muted" style="text-align:center">Deutsch Cifocus · v2.2.1 · A1–B1 · ${esc(T('notofficial'))}</p></div>`;
   $('[data-name]', m).onchange = e => { CFG.name = e.target.value.trim().slice(0, 24); saveCfg() };
   $('[data-ph]', m).onchange = e => cropPhoto(e.target.files[0]); const np = $('[data-noph]', m); if (np) np.onclick = () => { CFG.photo = ''; saveCfg(); router() };
   $$('[data-av]', m).forEach(b => b.onclick = () => { CFG.ava = b.dataset.av; CFG.photo = ''; saveCfg(); router() });
