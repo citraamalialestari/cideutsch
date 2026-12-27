@@ -40,7 +40,7 @@ textarea{min-height:180px;line-height:1.5;resize:vertical}
 .card.moss{background:var(--mossL);border-color:transparent}.card.honey{background:var(--honeyL);border-color:transparent}.card.mist{background:var(--mistL);border-color:transparent}.card.rust{background:var(--rustL);border-color:transparent}
 .card h3{display:flex;align-items:center;gap:10px}
 .lift{box-shadow:0 5px 0 rgba(90,58,32,.14)}
-.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--paper2);border:1.5px solid var(--line);vertical-align:middle}
+span.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--paper2);border:1.5px solid var(--line);vertical-align:middle}
 .lvA1{background:#dbe8f7;border-color:#b5cdea;color:#1f4f86}.lvA2{background:#f8e8c2;border-color:#ecd28e;color:#6a4a08}.lvB1{background:#e5dcf2;border-color:#cbbbe3;color:#4a2f74}.lvAUS{background:#e1ebd2;border-color:#c3d6a8;color:#3f5f32}
 [data-theme=dark] .lvA1,[data-theme=dark] .lvA2,[data-theme=dark] .lvB1,[data-theme=dark] .lvAUS{filter:brightness(.9)}
 /* artikel: selalu dengan tulisannya */
