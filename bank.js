@@ -1,3 +1,4 @@
+/*! Deutsch Cifocus © 2026 CAL. Semua hak dilindungi / All rights reserved. Lihat LICENSE. */
 'use strict';
 /* Bank soal + mesin tampilan soal. Soal tetap punya id (tidak berulang sampai habis); soal Hören angka/jam/dll dibuat acak (gen). */
 const SKILLS = { aussprache: 'Aussprache', grammatik: 'Grammatik', wortschatz: 'Wortschatz', hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', satzbau: 'Satzbau' };
@@ -38,7 +39,7 @@ function build1(LV) {
   const W = words(LV), nouns = W.filter(x => x.typ === 'n' && x.art !== 'pl'), verbs = W.filter(x => x.typ === 'v'), adjs = W.filter(x => x.typ === 'a');
   const seenN = new Set();
   for (const x of nouns) { if (seenN.has(x.w)) continue; seenN.add(x.w);
-    add({ id: 'ar:' + x.w, kind: 'art', type: 'artikel', skill: 'wortschatz', topic: x.th, lv: LV, q: `<span class="big">___ ${esc(x.w)}</span>`, o: ['der', 'die', 'das'], a: ['der', 'die', 'das'].indexOf(x.art), ans: nounFull(x), ex: `${nounHTML(x)} · Plural: ${plHTML(x)}`, wx: x, hint: 1, say: nounFull(x) });
+    add({ id: 'ar:' + x.w, kind: 'art', type: 'artikel', skill: 'wortschatz', topic: x.th, lv: LV, q: `<span class="big${x.w.length > 13 ? ' lw' : ''}">___ ${esc(x.w)}</span>`, o: ['der', 'die', 'das'], a: ['der', 'die', 'das'].indexOf(x.art), ans: nounFull(x), ex: `${nounHTML(x)} · Plural: ${plHTML(x)}`, wx: x, hint: 1, say: nounFull(x) });
     if (x.pl && x.pl !== '—' && x.pl !== x.w + '') { const f = shuffle(fakePlurals(x)).filter(p => p !== x.pl).slice(0, 2); if (f.length === 2) add({ id: 'pl:' + x.w, kind: 'mc', type: 'plural', skill: 'wortschatz', topic: x.th, lv: LV, q: `Plural: ${nounHTML(x)} → die ___`, o: [x.pl, ...f], a: 0, ans: 'die ' + x.pl, ex: `${nounHTML(x)} → ${plHTML(x)}`, wx: x, hint: 1, say: 'die ' + x.pl }) }
   }
   const seenV = new Set();
@@ -100,6 +101,7 @@ function LT(l) {
 function exOf(q) {
   if (q.ls) { const t = LT(q.ls); return col((q.fi != null ? (t.f || [])[q.fi] : (t.u || {})[q.ui]) || '') }
   if (q.exl) return col(q.exl[LX()]);
+  if (q.wx && q.type === 'artikel' && window.artWhy) return `${q.ex} · <i class="mean">${esc(WM(q.wx))}</i><span class="why">${col(artWhy(q.wx))}</span>`;
   if (q.wx) return `${q.ex} · <i class="mean">${esc(WM(q.wx))}${q.wy ? ' ≠ ' + esc(WM(q.wy)) : ''}</i>`;
   return q.ex || ''
 }
@@ -172,7 +174,7 @@ function renderQ(q, box, { onAnswer, exam = false } = {}) {
     $$('button[data-o]', card).forEach((b, i) => { b.disabled = true; if (i === ai) b.classList.add('good') });
     if (!exam) { const fb = $('[data-fb]', card); fb.innerHTML = `<div class="fb ${ok ? (note ? 'warn' : 'good') : 'bad'}" role="status" dir="auto" lang="${CFG.lang}"><b>${ok ? T('correct') : T('wrong')}</b> ${ok && !note ? '' : `${esc(T('answer'))}: <b>${esc(q.ans || '')}</b>${q.kind === 'rf' && X(q.ans) ? ' (' + esc(X(q.ans)) + ')' : ''}. `}${note ? esc(note) + ' ' : ''}${exOf(q)}${!ok && q.kind === 'ord' ? ' ' + esc(L2('(Kadang urutan lain juga mungkin; ini versi contohnya.)', '(Another order is sometimes possible; this is the model version.)')) : ''}${q.ev ? '<span class="evq" dir="ltr" lang="de">„' + esc(q.ev) + '“</span>' : ''} ${q.say && !q.auto ? say1(q.say) : ''}${q.ev ? ` <button class="btn alt sm" data-ev-btn>${esc(XO('Zeig im Text'))}</button>` : ''}</div>`;
       const evb = $('[data-ev-btn]', fb); if (evb) evb.onclick = () => showEv(card, q.ev);
-      fritziPop(ok) }
+      (ok || q.type !== 'artikel') && fritziPop(ok) }
     onAnswer && onAnswer(ok, given) };
   $$('button[data-o]', card).forEach(b => b.onclick = () => { const i = +b.dataset.o; if (!ok_(i)) b.classList.add('bad'); finish(i === ai, opts[i]) });
   const ok_ = i => i === ai;

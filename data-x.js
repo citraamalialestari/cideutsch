@@ -1,3 +1,4 @@
+/*! Deutsch Cifocus © 2026 CAL. Semua hak dilindungi / All rights reserved. Lihat LICENSE. */
 /* Kamus petunjuk/keterangan: teks Jerman -> id | en. Dipakai X() di core.js. Menu Deutsch memakai teks asli. */
 D.x = (function () { const o = {}; `
 Erklärung|Penjelasan|Explanation
@@ -374,6 +375,13 @@ Ganz Deutschland|Keliling Jerman|All over Germany
 Plaudertasche|Jago ngobrol|Chatterbox
 Chat|Obrolan|Chat
 Chat mit Fritzi|Ngobrol dengan Fritzi|Chat with Fritzi
+Artikel-Detektiv|Detektif artikel|Article detective
+50 Alltagssätze|50 kalimat hafal|50 phrases learned
+7 Schatztruhen|7 peti dibuka|7 chests opened
+der, die oder das?|Cara membedakan artikel|How to tell the articles apart
+Sätze für den Alltag|Kalimat percakapan sehari-hari|Everyday phrases
+Was bedeutet das?|Apa artinya?|What does it mean?
+Wie sagt man das auf Deutsch?|Bagaimana mengatakannya dalam bahasa Jerman?|How do you say this in German?
 Alphabet-Profi|Jagoan alfabet|Alphabet pro
 Ein Brief im Wald|Sepucuk surat di hutan|A letter in the forest
 Gleis drei – oder doch nicht?|Jalur tiga – atau bukan?|Platform three – or is it?

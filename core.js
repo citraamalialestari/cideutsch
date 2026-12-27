@@ -1,6 +1,11 @@
+/*! Deutsch Cifocus © 2026 CAL. Semua hak dilindungi / All rights reserved. Lihat LICENSE. */
 'use strict';
 /* Deutsch Cifocus · mesin inti. Semua penyimpanan memakai awalan dcf_, cache dcf-. */
 window.D = {};
+/* pembuat aplikasi */
+const CAL = Object.freeze({ n: 'CAL', y: 2026, id: 'dcf-cal-2026' });
+const byCAL = () => ({ de: 'Erstellt von', id: 'Dibuat oleh' })[CFG.lang] || 'Created by';
+try { console.info('Deutsch Cifocus © ' + CAL.y + ' ' + CAL.n + ' · ' + CAL.id) } catch (e) {}
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const PRE = 'dcf_';
 const LS = {
@@ -80,7 +85,7 @@ const L2 = (id, en) => CFG.lang === 'id' ? id : en;
 
 /* ---------- data dimuat saat dibutuhkan ---------- */
 const loading = {};
-const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=10'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
+const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=12'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
 const need = (...ns) => Promise.all(ns.map(need1));
 
 /* ---------- pembaca format data (dipakai data-m1, a2, b1, wa2, wb1, ta2, story2, sima2, simb1) ---------- */

@@ -1,8 +1,10 @@
-# Deutsch Cifocus v2.2.1 (A1–B1 lengkap) · Cara update di GitHub
+# Deutsch Cifocus v2.3 (A1–B1 lengkap) · Cara update di GitHub
+
+Dibuat oleh **CAL** · © 2026 CAL. Semua hak dilindungi, lihat `LICENSE`.
 
 Ini **update** untuk aplikasi yang sudah ada. Pakai repository dan alamat yang sama.
 
-1. Unzip `Deutsch-Cifocus-update-v2.2.1.zip` (satu folder datar, tanpa subfolder).
+1. Unzip `Deutsch-Cifocus-update-v2.3.zip` (satu folder datar, tanpa subfolder).
 2. Buka repository aplikasi Jerman kamu, ketuk **Add file › Upload files**.
 3. Pilih **semua file** hasil unzip, lalu **Commit changes** (cukup satu commit).
 4. Tunggu 2–3 menit.
