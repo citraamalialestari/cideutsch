@@ -36,7 +36,7 @@ const rawGet = k => { try { return localStorage.getItem(k) } catch (e) { return 
 })();
 
 const CFG = Object.assign({ name: '', ava: 'fritzi', photo: '', target: 'A1', exam: '', xpGoal: 50, lang: 'id', theme: 'auto', vf: '', vm: '', accent: 'de-DE', rate: 1, slowRate: .62, slowDefault: false, hilfe: true, sfx: true, wald: false }, LS.get('cfg', {}));
-if (!['A1', 'A2', 'B1'].includes(CFG.lv)) CFG.lv = 'A1';
+if (!['A1', 'A2', 'B1', 'B2', 'C1'].includes(CFG.lv)) CFG.lv = 'A1';
 const saveCfg = () => LS.set('cfg', CFG);
 const LANGS = { id: 'Bahasa Indonesia', en: 'English', de: 'Deutsch', ms: 'Bahasa Melayu', es: 'Español', fr: 'Français', pt: 'Português', it: 'Italiano', nl: 'Nederlands', tr: 'Türkçe', ru: 'Русский', ar: 'العربية', hi: 'हिन्दी', th: 'ไทย', vi: 'Tiếng Việt', zh: '中文', ja: '日本語', ko: '한국어' };
 if (!LANGS[CFG.lang]) CFG.lang = 'id';
@@ -85,7 +85,7 @@ const L2 = (id, en) => CFG.lang === 'id' ? id : en;
 
 /* ---------- data dimuat saat dibutuhkan ---------- */
 const loading = {};
-const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=12'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
+const need1 = n => D[n] ? Promise.resolve() : loading[n] || (loading[n] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'data-' + n + '.js?v=14'; s.onload = () => ok(1); s.onerror = () => { delete loading[n]; s.remove(); no(new Error('data ' + n)) }; document.head.append(s) }));
 const need = (...ns) => Promise.all(ns.map(need1));
 
 /* ---------- pembaca format data (dipakai data-m1, a2, b1, wa2, wb1, ta2, story2, sima2, simb1) ---------- */
@@ -119,11 +119,11 @@ for(const ln of s.split('\n')){if(!ln)continue;const c=ln[0];
 return out};
 
 /* ---------- level ---------- */
-const LVS = ['A1', 'A2', 'B1'];
-const LVD = { A1: ['a1', 'aus', 'wa1', 'ta1', 'm1', 'g'], A2: ['a2', 'wa2', 'ta2', 'g'], B1: ['b1', 'wb1', 'wb1b', 'ta2', 'g'] };
+const LVS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const LVD = { A1: ['a1', 'aus', 'wa1', 'ta1', 'm1', 'g'], A2: ['a2', 'wa2', 'ta2', 'g'], B1: ['b1', 'wb1', 'wb1b', 'ta2', 'g'], B2: ['b2', 'wb2', 'ta3', 'g', 'g2'], C1: ['c1', 'wc1', 'ta3', 'g', 'g2'] };
 const lvReady = lv => LVD[lv].every(n => D[n]);
 const needLv = (...l) => need(...l.flatMap(x => LVD[x]));
-const lvChips = (cur = CFG.lv) => `<div class="chips seg lvc" style="--n:3" role="group">${LVS.map(l => `<button class="chip" data-lv="${l}" aria-pressed="${l === cur}">${l}</button>`).join('')}</div>`;
+const lvChips = (cur = CFG.lv) => `<div class="chips seg lvc" style="--n:5" role="group">${LVS.map(l => `<button class="chip" data-lv="${l}" aria-pressed="${l === cur}">${l}</button>`).join('')}</div>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; CFG.lv = b.dataset.lv; saveCfg(); sfx('tap'); const y = scrollY; router(); setTimeout(() => scrollTo(0, y > 400 ? 0 : y), 30) });
 
 /* ---------- suara Jerman ---------- */

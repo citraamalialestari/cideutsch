@@ -1,4 +1,4 @@
-/* Fritzis Reise bab 5–10 (A2–B1) dan ringkasan id/en */
+/* Fritzis Reise bab 5–12 (A2–C1) dan ringkasan id/en */
 D.story2 = ST2(`
 #5|A2|Der erste Kurstag|Zu spät am ersten Tag|morgen|Erzähler:m:1;Fritzi:f:1.25;Lehrerin:f:1;Paul:m:1.05
 n|uhr|Es ist Montag, zehn vor neun. Fritzi hat verschlafen.
@@ -83,8 +83,37 @@ n|laterne|Vorher besuchte sie Oma Eule im Wald. Alle Tiere waren da.
 s|Oma Eule|herzen|Du bist mit hundert Eicheln weggegangen und mit tausend Wörtern zurückgekommen.
 ?|Was hat Fritzi nach Oma Eule in der Stadt gewonnen?|viele neue Wörter / viel Geld / viele Eicheln
 n|koffer|Fritzi packte ihren Koffer. Diesmal nahm sie nur drei Eicheln mit, aber einen ganzen Wald voller Geschichten.
+#11|B2|Der Nachtzug nach Wien|Eine unerwartete Begegnung|nacht|Erzähler:m:1;Fritzi:f:1.25;Schaffner:m:.95;Herr Dachs:m:.85
+n|koffer|Der Nachtzug hatte bereits vierzig Minuten Verspätung, als Fritzi endlich ihr Abteil fand. Auf ihrem Platz schlief jemand.
+s|Fritzi|denken|Entschuldigen Sie, ich glaube, das ist der von mir reservierte Platz.
+s|Herr Dachs|hallo|Ach, verzeihen Sie! Hätte ich gewusst, dass noch jemand kommt, hätte ich mich nicht so ausgebreitet.
+?|Warum entschuldigt sich Herr Dachs?|Er hat Fritzis Platz benutzt. / Er kommt zu spät. / Er hat keine Fahrkarte.
+n|kakao|Sie kamen ins Gespräch. Herr Dachs erzählte, er sei früher Uhrmacher gewesen und fahre nun jedes Jahr nach Wien, um eine einzige Uhr zu reparieren.
+s|Fritzi|uhr|Nur eine Uhr? Dafür fahren Sie die ganze Nacht?
+s|Herr Dachs|herzen|Es ist die Uhr, unter der ich meine Frau kennengelernt habe. Sie geht nie ganz richtig, und das ist mir auch lieber so.
+?|Warum ist ihm die Uhr so wichtig?|Sie erinnert ihn an seine Frau. / Sie ist sehr wertvoll. / Er hat sie selbst gebaut.
+n|lupe|Gegen zwei Uhr hielt der Zug plötzlich auf freier Strecke. Der Schaffner ging von Tür zu Tür.
+s|Schaffner|laterne|Ein Baum liegt auf den Gleisen. Er muss erst weggeräumt werden, das dürfte zwei Stunden dauern.
+s|Fritzi|sprossling|Dann nutzen wir die Zeit! Je länger wir warten, desto mehr Geschichten können Sie mir erzählen.
+?|Warum hält der Zug?|Ein Baum blockiert die Strecke. / Die Uhr des Schaffners steht. / Ein Fahrgast ist krank.
+n|schlafen|Als die Sonne aufging, kannte Fritzi das halbe Leben des alten Uhrmachers. Und in ihrer Tasche lag ein Zettel mit einer Adresse in Wien.
+#12|C1|Die Uhr am Graben|Was bleibt, wenn man weiterreist|morgen|Erzähler:m:1;Fritzi:f:1.25;Herr Dachs:m:.85;Frau Kessler:f:.95
+n|karte|In Wien angekommen, irrte Fritzi zunächst eine Stunde durch die Gassen, ehe sie das Haus am Graben fand. Die Uhr war kleiner, als sie gedacht hatte.
+s|Herr Dachs|hallo|Sie sind also tatsächlich gekommen. Ich hatte, ehrlich gesagt, nicht damit gerechnet.
+s|Fritzi|herzen|So neugierig, wie ich bin, konnte ich gar nicht anders.
+?|Was überraschte Herrn Dachs?|dass Fritzi wirklich kam / dass die Uhr so klein war / dass Fritzi sich verlaufen hatte
+n|denken|Er kletterte auf die Leiter, öffnete das Gehäuse und hielt inne. Seine Hände zitterten zu stark, als dass er die feinen Schrauben hätte fassen können.
+s|Herr Dachs|pflaster|Das musste ja einmal so kommen. Dann bleibt sie eben stehen.
+s|Fritzi|lupe|Kommt nicht in Frage! Sie erklären, ich schraube. Meine Pfoten sind klein, und auf Bäume bin ich schon höher geklettert.
+?|Wie lösen die beiden das Problem?|Er gibt Anweisungen, und sie repariert. / Sie rufen einen anderen Uhrmacher. / Sie lassen die Uhr stehen.
+n|bleistift|Es dauerte bis zum Mittag. Unten hatte sich eine kleine Menschenmenge versammelt, darunter die Besitzerin des Hauses.
+s|Frau Kessler|brief|Wissen Sie, dass die Stadt die Uhr längst durch eine elektrische ersetzen wollte? Ich habe jedes Jahr Einspruch erhoben, Ihretwegen.
+?|Was hat Frau Kessler getan?|Sie hat verhindert, dass die Uhr ersetzt wird. / Sie hat die Uhr verkauft. / Sie hat Herrn Dachs bezahlt.
+n|konfetti|Als der Zeiger sich wieder bewegte, klatschte jemand. Herr Dachs drückte Fritzi sein kleinstes Werkzeug in die Pfote.
+s|Herr Dachs|medaille|Nächstes Jahr um dieselbe Zeit? Ich bringe den Kakao mit, Sie bringen die Pfoten.
+n|sprossling|Fritzi nickte. Vor zwei Jahren hätte sie nicht einmal nach dem Weg fragen können. Nun ging sie über den Platz, hörte hinter sich das leise Ticken und verstand jedes Wort, das um sie herum gesprochen wurde.
 `);
 D.story2h = {
-id: {5:'Fritzi kesiangan di hari pertama kursus. Ia memperkenalkan diri dan bertemu Paul.',6:'Tas Fritzi tertinggal di trem. Ia pergi ke kantor barang hilang.',7:'Fritzi, Lotte, dan Paul mendaki ke danau Titisee, lalu datang badai petir.',8:'Uang Fritzi menipis, jadi ia melamar kerja di kafe dan diwawancarai.',9:'Lotte kecewa karena mengira Fritzi lupa ulang tahunnya. Mereka berbaikan.',10:'Setahun kemudian Fritzi mengikuti ujian B1 dan merencanakan perjalanan baru.'},
-en: {5:'Fritzi oversleeps on the first day of her course. She introduces herself and meets Paul.',6:'Fritzi left her bag on the tram. She goes to the lost property office.',7:'Fritzi, Lotte and Paul hike to Lake Titisee, then a thunderstorm comes.',8:'Fritzi is running out of money, so she applies for a job in a café and has an interview.',9:'Lotte is disappointed because she thinks Fritzi forgot her birthday. They make up.',10:'A year later Fritzi takes the B1 exam and plans a new trip.'}
+id: {5:'Fritzi kesiangan di hari pertama kursus. Ia memperkenalkan diri dan bertemu Paul.',6:'Tas Fritzi tertinggal di trem. Ia pergi ke kantor barang hilang.',7:'Fritzi, Lotte, dan Paul mendaki ke danau Titisee, lalu datang badai petir.',8:'Uang Fritzi menipis, jadi ia melamar kerja di kafe dan diwawancarai.',9:'Lotte kecewa karena mengira Fritzi lupa ulang tahunnya. Mereka berbaikan.',10:'Setahun kemudian Fritzi mengikuti ujian B1 dan merencanakan perjalanan baru.',11:'Di kereta malam ke Wina, Fritzi bertemu Pak Dachs, mantan tukang jam. Kereta terhenti dan mereka bertukar cerita.',12:'Di Wina tangan Pak Dachs gemetar, jadi Fritzi yang memperbaiki jam kenangan itu atas petunjuknya.'},
+en: {5:'Fritzi oversleeps on the first day of her course. She introduces herself and meets Paul.',6:'Fritzi left her bag on the tram. She goes to the lost property office.',7:'Fritzi, Lotte and Paul hike to Lake Titisee, then a thunderstorm comes.',8:'Fritzi is running out of money, so she applies for a job in a café and has an interview.',9:'Lotte is disappointed because she thinks Fritzi forgot her birthday. They make up.',10:'A year later Fritzi takes the B1 exam and plans a new trip.',11:'On the night train to Vienna Fritzi meets Mr Dachs, a retired watchmaker. The train stops and they swap stories.',12:'In Vienna Mr Dachs’s hands shake too much, so Fritzi repairs the clock of his memories with his guidance.'}
 };

@@ -22,7 +22,7 @@ const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
 const bar = (v, max, c = '') => `<div class="bar"><i style="width:${Math.min(100, pct(v, max))}%${c ? ';background:' + c : ''}"></i></div>`;
 const lvLessons = lv => D[lv.toLowerCase()] || [];
 const allLessons = () => [...(D.aus || []), ...LVS.flatMap(lvLessons)];
-const lvOf = id => id.startsWith('a2') ? 'A2' : id.startsWith('b1') ? 'B1' : 'A1';
+const lvOf = id => { const l = id.slice(0, 2).toUpperCase(); return LVS.includes(l) ? l : 'A1' };
 const lessonById = id => allLessons().find(l => l.id === id);
 function trail(L, cur) {
   const RH = 116, xs = [50, 72, 50, 28], H = L.length * RH + 30, pts = L.map((l, i) => [xs[i % 4], 50 + i * RH]);
@@ -42,7 +42,7 @@ function avaHTML(sz = 52) { return `<span class="ava" style="width:${sz}px;heigh
 /* ---------- Beranda ---------- */
 const MISI = { q: 'igel', ok: 'hase', hoer: 'eule', less: 'dachs', game: 'fuchs', wort: 'maus' };
 R.home = async m => {
-  guardStreak(); await need('a1', 'a2', 'b1', 'aus', 'story', 'story2'); storyAll(); const dp = daypart(), nl = nextLesson(), ti = (new Date().getDate() + new Date().getMonth()) % TIPS.length, tip = TIPS[ti];
+  guardStreak(); await need('a1', 'a2', 'b1', 'b2', 'c1', 'aus', 'story', 'story2'); storyAll(); const dp = daypart(), nl = nextLesson(), ti = (new Date().getDate() + new Date().getMonth()) % TIPS.length, tip = TIPS[ti];
   const lv = level(), mis = todayMissions(), ch = (D.story || []).find(c => !ST.story[c.id]) || D.story[0], xg = CFG.xpGoal || 50, xt = xpToday();
   const plan = LS.get('plan', null), wk = plan ? Math.min(plan.w, Math.floor((Date.now() - plan.start) / 6048e5) + 1) : 0;
   const planItems = plan ? planWeek(plan, wk) : [];
@@ -58,7 +58,7 @@ R.home = async m => {
    ${ch ? `<a class="storyc" href="#/story/${ch.id}"><div class="grow"><small>${esc(T('story'))} · ${Object.keys(ST.story).length}/${D.story.length} ${esc(T('chapter'))}</small><h3 lang="de">Fritzis Reise: ${esc(ch.t)}</h3>${X(ch.t) ? `<small style="display:block;margin:-4px 0 8px">${esc(X(ch.t))}</small>` : ''}<span class="btn sm">${esc(T('open'))}</span></div>${ENVELOPE}</a>` : ''}
    <div class="card"><h3>${esc(T('plantoday'))}</h3>${plan ? `<p class="muted small">${esc(T('weeks', plan.w))} · ${wk}/${plan.w}</p>${planItems.map(i => `<a class="li" href="${i.href}" style="margin:6px 0;box-shadow:none"><span>${i.done ? '✓' : '○'}</span><span class="grow"><span lang="de">${esc(i.t)}</span>${i.s ? `<small class="tx">${esc(i.s)}</small>` : ''}</span></a>`).join('')}` : `<p class="muted">${esc(T('plansub'))}</p>`}<a class="btn alt sm" href="#/plan">${esc(T('plan'))}</a></div>
    <h2>${esc(T('shortcuts'))}</h2>
-   <div class="stiles">${[['#/artikel', 'der, die, das', 'igel', 't1', L2('cara membedakannya', 'how to tell them apart')], ['#/saetze', 'Sätze im Alltag', 'maus', 't3', L2('kalimat percakapan', 'everyday phrases')], ['#/abc', 'Das Alphabet', 'baer', 't2', L2('alfabet & cara baca', 'letters & reading')], ['#/words', 'Wortschatz', 'hase', 't1'], ['#/text/hoeren', 'Hören', 'eule', 't3'], ['#/text/lesen', 'Lesen', 'dachs', 't4'], ['#/schreiben', 'Schreiben', 'bleistift', 't1'], ['#/pruef', T('pruef'), 'uhr', 't3', L2('daftar periksa & tips', 'checklist & tips')], ['#/quiz?t=wrong', T('mistakes'), 'schnecke', 't4', nQ(Object.keys(ST.wrong).length)], ['#/forest', T('forest'), 'reh', 't2', L2('pohon & progresmu', 'your trees & progress')], ['#/chat', 'Chat', 'hallo', 't3', L2('ngobrol dengan Fritzi', 'talk to Fritzi')], ['#/sprechen', 'Sprechen', 'fuchs', 't1']].map(([h, t, c, k, u]) => `<a class="${k}" href="${h}"><i>${CR[c] ? critter(c, 54) : scene(c, 54)}</i><b>${esc(t)}</b><small class="tx">${esc(u || X(t) || '')}</small></a>`).join('')}</div>
+   <div class="stiles">${[['#/artikel', 'der, die, das', 'igel', 't1', L2('cara membedakannya', 'how to tell them apart')], ['#/saetze', 'Sätze im Alltag', 'maus', 't3', L2('kalimat & percakapan', 'phrases & dialogues')], ['#/abc', 'Das Alphabet', 'baer', 't2', L2('alfabet & cara baca', 'letters & reading')], ['#/words', 'Wortschatz', 'hase', 't1'], ['#/text/hoeren', 'Hören', 'eule', 't3'], ['#/text/lesen', 'Lesen', 'dachs', 't4'], ['#/schreiben', 'Schreiben', 'bleistift', 't1'], ['#/pruef', T('pruef'), 'uhr', 't3', L2('daftar periksa & tips', 'checklist & tips')], ['#/quiz?t=wrong', T('mistakes'), 'schnecke', 't4', nQ(Object.keys(ST.wrong).length)], ['#/forest', T('forest'), 'reh', 't2', L2('pohon & progresmu', 'your trees & progress')], ['#/chat', 'Chat', 'hallo', 't3', L2('ngobrol dengan Fritzi', 'talk to Fritzi')], ['#/sprechen', 'Sprechen', 'fuchs', 't1']].map(([h, t, c, k, u]) => `<a class="${k}" href="${h}"><i>${CR[c] ? critter(c, 54) : scene(c, 54)}</i><b>${esc(t)}</b><small class="tx">${esc(u || X(t) || '')}</small></a>`).join('')}</div>
   <p class="byl"><span dir="auto">${byCAL()} <b>${CAL.n}</b> · © ${CAL.y}</span></p>
   </div>`;
   $('[data-pokeh]', m).onclick = () => pokeHome($('.hero', m));
@@ -66,9 +66,9 @@ R.home = async m => {
 /* ---------- Belajar ---------- */
 const wcountLv = lv => new Set(words(lv).map(x => x.w)).size;
 R.learn = async m => {
-  const lv = CFG.lv; await need('a1', 'a2', 'b1', 'aus', 'story', 'story2', 'wr'); await needLv(lv); storyAll(); const A = lvLessons(lv), nl = nextLesson(), nd = A.filter(l => ST.less[l.id]).length, ad = D.aus.filter(l => ST.less[l.id]).length;
+  const lv = CFG.lv; await need('a1', 'a2', 'b1', 'b2', 'c1', 'aus', 'story', 'story2', 'wr', 'wr2'); await needLv(lv); storyAll(); const A = lvLessons(lv), nl = nextLesson(), nd = A.filter(l => ST.less[l.id]).length, ad = D.aus.filter(l => ST.less[l.id]).length;
   const row = (t, h, ic, de, sub) => `<a class="${t}" href="${h}">${ic}<span class="grow"><b lang="de">${de}</b>${XS(de)}<small>${sub}</small></span></a>`;
-  const nS = lv === 'A1' ? SCHREIB.length : D.wr.W.filter(w => w.lv === lv).length;
+  const nS = lv === 'A1' ? SCHREIB.length : [...D.wr.W, ...D.wr2.W].filter(w => w.lv === lv).length;
   m.innerHTML = `<div class="wrap" style="padding-top:calc(12px + var(--top))">${head2(T('learn'), `${lv} · ${nd}/${A.length} ${T('lessons')}`, 'lesen', 'hc1')}
   ${lvChips()}
   ${abcCard()}
@@ -76,16 +76,17 @@ R.learn = async m => {
   <div class="list">
    ${row('t3', '#/aus', scene('musik', 46), 'Aussprache', `${ad}/${D.aus.length} ${esc(T('lessons'))}`)}
    ${row('t1', '#/artikel', critter('igel', 46), 'der, die oder das?', esc(L2('Aturan, latihan, dan cek kata', 'Rules, practice and look-up')))}
-   ${row('t4', '#/saetze', scene('kakao', 46), 'Sätze für den Alltag', esc(L2('161 kalimat percakapan', '161 everyday phrases')))}
+   ${row('t4', '#/saetze', scene('kakao', 46), 'Sätze für den Alltag', esc(L2('161 kalimat pendek · 57 panjang', '161 short · 57 long phrases')))}
+   ${row('t3', '#/saetze/gespraeche', critter('frosch', 46), 'Gespräche', esc(L2('14 percakapan 2–4 orang', '14 dialogues, 2–4 people')))}
    ${row('t2', '#/words', critter('hase', 46), 'Wortschatz', `${lv} · ${wcountLv(lv)} ${esc(T('words'))}`)}
    ${row('t1', '#/text/hoeren', critter('eule', 46), 'Hören', `${lv} · ${textsOf('hoeren', lv).length} ${esc(T('texts'))}`)}
    ${row('t4', '#/text/lesen', critter('dachs', 46), 'Lesen', `${lv} · ${textsOf('lesen', lv).length} ${esc(T('texts'))}`)}
    ${row('t2', '#/schreiben', scene('bleistift', 46), 'Schreiben', `${lv} · ${nS} ${esc(T('task'))}`)}
-   ${row('t3', '#/sprechen', critter('fuchs', 46), 'Sprechen', `${lv} · Teil 1–3`)}
-   ${row('t2', '#/chat', scene('hallo', 46), 'Chat mit Fritzi', `${lv} · 4 ${esc(L2('obrolan', 'chats'))}`)}
+   ${row('t3', '#/sprechen', critter('fuchs', 46), 'Sprechen', `${lv} · Teil 1–${lv > 'B1' ? 2 : 3}`)}
+   ${row('t2', '#/chat', scene('hallo', 46), 'Chat mit Fritzi', `${lv} · ${lv > 'B1' ? 2 : 4} ${esc(L2('obrolan', 'chats'))}`)}
    ${row('t1', '#/landes', critter('reh', 46), 'Landeskunde', 'D · A · CH')}
    ${row('t4', '#/story', scene('koffer', 46), 'Fritzis Reise', `${D.story.length} ${esc(T('chapter'))}`)}
-   <a href="#/placement">${scene('lupe', 46)}<span class="grow"><b>${esc(T('placement'))}</b><small>${ST.place && lessonById(ST.place) ? esc(T('placeres', lessonById(ST.place).t)) : '20 ' + esc(T('questions')) + ' · A1–B1'}</small></span></a>
+   <a href="#/placement">${scene('lupe', 46)}<span class="grow"><b>${esc(T('placement'))}</b><small>${ST.place && lessonById(ST.place) ? esc(T('placeres', lessonById(ST.place).t)) : '30 ' + esc(T('questions')) + ' · A1–C1'}</small></span></a>
   </div>
   <h2>${esc(T('path'))} · ${lv}</h2>
   ${trail(SECT.filter(s => s.lv === lv).flatMap(s => [...A.slice(s.a - 1, s.b).map((l, j) => ({ ...l, no: s.a + j })), { id: s.id, boss: s }]), nl)}</div>`;
@@ -181,11 +182,11 @@ function cele(ok, n, { xp = 0, again, next, label } = {}) {
 const BADGES = [
   ['q1', 'Erste Eichel', 'eichel', () => sumStat()[1] >= 1], ['q100', '100 Fragen', 'medaille', () => sumStat()[1] >= 100], ['q500', '500 Fragen', 'pokal', () => sumStat()[1] >= 500], ['q1000', '1000 Fragen', 'doktorhut', () => sumStat()[1] >= 1000],
   ['s3', '3 Tage am Stück', 'laterne', () => streak() >= 3], ['s7', 'Eine Woche', 'stirnband', () => streak() >= 7], ['s30', 'Ein Monat', 'winter', () => streak() >= 30],
-  ['l1', 'Erste Lektion', 'lesen', () => Object.keys(ST.less).length >= 1], ['l10', '10 Lektionen', 'bleistift', () => Object.keys(ST.less).length >= 10], ['a1g', 'A1 Grammatik', 'doktorhut', () => (D.a1 || []).length && D.a1.every(l => ST.less[l.id])], ['a2g', 'A2 Grammatik', 'doktorhut', () => (D.a2 || []).length && D.a2.every(l => ST.less[l.id])], ['b1g', 'B1 Grammatik', 'doktorhut', () => (D.b1 || []).length && D.b1.every(l => ST.less[l.id])], ['aus', 'Gute Aussprache', 'musik', () => (D.aus || []).length && D.aus.every(l => ST.less[l.id])],
+  ['l1', 'Erste Lektion', 'lesen', () => Object.keys(ST.less).length >= 1], ['l10', '10 Lektionen', 'bleistift', () => Object.keys(ST.less).length >= 10], ['a1g', 'A1 Grammatik', 'doktorhut', () => (D.a1 || []).length && D.a1.every(l => ST.less[l.id])], ['a2g', 'A2 Grammatik', 'doktorhut', () => (D.a2 || []).length && D.a2.every(l => ST.less[l.id])], ['b1g', 'B1 Grammatik', 'doktorhut', () => (D.b1 || []).length && D.b1.every(l => ST.less[l.id])], ['b2g', 'B2 Grammatik', 'doktorhut', () => (D.b2 || []).length && D.b2.every(l => ST.less[l.id])], ['c1g', 'C1 Grammatik', 'doktorhut', () => (D.c1 || []).length && D.c1.every(l => ST.less[l.id])], ['aus', 'Gute Aussprache', 'musik', () => (D.aus || []).length && D.aus.every(l => ST.less[l.id])],
   ['g1', 'Erstes Spiel', 'konfetti', () => Object.keys(ST.games).length >= 1], ['g8', 'Arena-Profi', 'pokal', () => Object.keys(ST.games).length >= 8], ['g14', 'Alle 14 Spiele', 'pokal', () => Object.keys(ST.games).length >= 14],
   ['st1', 'Der Brief', 'brief', () => !!ST.story[1]], ['st4', 'Fritzi in Freiburg', 'karte', () => [1, 2, 3, 4].every(i => ST.story[i])], ['st10', 'Ende gut, alles gut', 'koffer', () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every(i => ST.story[i])],
-  ['sim1', 'Erste Simulation', 'uhr', () => ST.sim.length >= 1], ['simok', 'Bestanden!', 'pokal', () => ST.sim.some(s => s.p >= 60)],
-  ['oak10', '10 Fehler gemeistert', 'sprossling', () => (ST.oaks || 0) >= 10], ['lv5', 'Level 5', 'herzen', () => level().l >= 5], ['w100', '100 Wörter', 'karte', () => Object.keys(ST.wseen || {}).length >= 100], ['w500', '500 Wörter', 'lesen', () => Object.keys(ST.wseen || {}).length >= 500], ['w1000', '1000 Wörter', 'pokal', () => Object.keys(ST.wseen || {}).length >= 1000], ['boss1', 'Erster Boss', 'stirnband', () => Object.keys(ST.boss).length >= 1], ['bossx', 'Ganz Deutschland', 'karte', () => Object.keys(ST.boss).length >= 15], ['chat4', 'Plaudertasche', 'hallo', () => Object.keys(ST.chat).length >= 4], ['art10', 'Artikel-Detektiv', 'lupe', () => Object.keys(ST.art || {}).length >= 10], ['sat50', '50 Alltagssätze', 'kakao', () => Object.keys(ST.sat || {}).length >= 50], ['chn7', '7 Schatztruhen', 'eichel', () => (ST.chn || 0) >= 7], ['abc', 'Alphabet-Profi', 'musik', () => LS.get('abcok', 0) > 0]
+  ['st12', 'Fritzis Weg nach Wien', 'karte', () => [11, 12].every(i => ST.story[i])], ['sim1', 'Erste Simulation', 'uhr', () => ST.sim.length >= 1], ['simok', 'Bestanden!', 'pokal', () => ST.sim.some(s => s.p >= 60)],
+  ['oak10', '10 Fehler gemeistert', 'sprossling', () => (ST.oaks || 0) >= 10], ['lv5', 'Level 5', 'herzen', () => level().l >= 5], ['w100', '100 Wörter', 'karte', () => Object.keys(ST.wseen || {}).length >= 100], ['w500', '500 Wörter', 'lesen', () => Object.keys(ST.wseen || {}).length >= 500], ['w1000', '1000 Wörter', 'pokal', () => Object.keys(ST.wseen || {}).length >= 1000], ['boss1', 'Erster Boss', 'stirnband', () => Object.keys(ST.boss).length >= 1], ['bossx', 'Ganz Deutschland', 'karte', () => Object.keys(ST.boss).length >= 15], ['chat4', 'Plaudertasche', 'hallo', () => Object.keys(ST.chat).length >= 4], ['gsp7', '7 Gespräche', 'hallo', () => Object.keys(ST.gsp || {}).length >= 7], ['art10', 'Artikel-Detektiv', 'lupe', () => Object.keys(ST.art || {}).length >= 10], ['sat50', '50 Alltagssätze', 'kakao', () => Object.keys(ST.sat || {}).length >= 50], ['chn7', '7 Schatztruhen', 'eichel', () => (ST.chn || 0) >= 7], ['abc', 'Alphabet-Profi', 'musik', () => LS.get('abcok', 0) > 0]
 ];
 const sumStat = () => Object.values(ST.stat).reduce((a, s) => [a[0] + s[0], a[1] + s[1]], [0, 0]);
 function checkBadges() { for (const [id, n, , f] of BADGES) { if (!ST.badges[id] && f()) { ST.badges[id] = dkey(); toast(T('newbadge', XO(n))); addXP(10) } } later() }

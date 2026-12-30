@@ -10,8 +10,8 @@ function examInfo() { const x = EXI[CFG.lang] || EXI.en; return `<div class="scr
 const PLAYS = { H1: 2, H2: 1, H3: 2 };
 const simState = () => LS.get('simrun', null), simSave = s => LS.set('simrun', s);
 R.sim = async (m, [id]) => {
-  if (id) { if (/^(a2|b1)/.test(id)) return sim2Run(m, id); await need('sima1'); return simRun(m, id) }
-  const lv = CFG.lv; await need(lv === 'A1' ? 'sima1' : lv === 'A2' ? 'sima2' : 'simb1'); const run = simState();
+  if (id) { if (/^(a2|b1|b2|c1)/.test(id)) return sim2Run(m, id); await need('sima1'); return simRun(m, id) }
+  const lv = CFG.lv; await need('sim' + lv.toLowerCase()); const run = simState();
   m.innerHTML = `<div class="wrap" style="padding-top:calc(12px + var(--top))">${head2(T('simtitle'), EXB[lv].n, 'uhr', 'hc3')}${lvChips()}
   ${lv !== 'A1' ? sim2List(lv) : `${run ? `<a class="card honey lift" href="#/sim/${run.id}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">${scene('uhr', 56)}<div class="grow"><b>${esc(T('resume'))}</b><br><small lang="de">${esc((D.sima1.find(p => p.id === run.id) || {}).t || '')} · ${SIMSEC[run.sec][0]}</small></div></a>` : ''}
   <div class="list">${D.sima1.map((p, i) => { const h = ST.sim.filter(s => s.id === p.id); return `<a class="t${i % 4 + 1}" href="#/sim/${p.id}">${critter(['eule', 'dachs', 'fuchs'][i], 48)}<span class="grow"><b lang="de">A1 · ${esc(p.t)}</b><small lang="de">Hören · Lesen · Schreiben · Sprechen</small>${h.length ? `<small>${esc(T('best'))}: ${Math.max(...h.map(s => s.p))}/100</small>` : ''}</span></a>` }).join('')}</div>`}

@@ -15,7 +15,7 @@ const WC = {};
 function words(lv = CFG.lv) {
   if (WC[lv]) return WC[lv]; const out = [], add = (k, f, en) => out.push({ th: k, typ: f[0], art: f[1], w: f[0] === 'n' ? f[2] : f[1], pl: f[3], er: f[0] === 'v' ? f[2] : '', pf: f[0] === 'v' ? f[3] : '', ex: f[4], par: f[5] || '', id_: f[6], en, lv });
   if (lv === 'A1') { const W = D.wa1 || {}; for (const k in W) for (const l of W[k].w.split('\n')) add(k, l.split('|')) }
-  else for (const W of lv === 'A2' ? [D.wa2 || {}] : [D.wb1 || {}, D.wb1b || {}]) for (const k in W) for (const f of W[k].w) add(k, f, f[7]);
+  else for (const W of { A2: [D.wa2], B1: [D.wb1, D.wb1b], B2: [D.wb2], C1: [D.wc1] }[lv].map(x => x || {})) for (const k in W) for (const f of W[k].w) add(k, f, f[7]);
   if (out.length) WC[lv] = out; return out
 }
 /* arti kata dalam bahasa menu */
@@ -82,14 +82,14 @@ function build1(LV) {
     (l.fehler || []).forEach((f, i) => { if (!/→/.test(f[0]) && f[1] !== 'richtig!' && type === 'gramm' && !/[„=]/.test(f[0] + f[1])) add({ id: l.id + '-f' + i, kind: 'mc', type: 'fehler', skill: 'grammatik', topic: l.topic || 'aussprache', lv: l.lv || LV, q: 'Welcher Satz ist richtig?', o: [strip(f[1]), strip(f[0])], a: 0, ans: strip(f[1]), ls: l, fi: i, say: /[a-z]/.test(f[1]) && !/[=„]/.test(f[1]) ? strip(f[1]) : '' }) }) });
   if (LV === 'A1') { lessonQs(D.aus.map(l => ({ ...l, lv: 'A1', topic: 'aussprache' })), 'aus', 'aussprache'); lessonQs(D.a1.map(l => ({ ...l, lv: 'A1' })), 'gramm', 'grammatik') } else lessonQs(D[LV.toLowerCase()], 'gramm', 'grammatik');
   /* dari permainan: Fehlerjagd, Präpositionen, Satz-Puzzle */
-  const gn = LV[1] === '1' && LV[0] === 'A' ? 1 : LV === 'A2' ? 2 : 3, G = D.g;
+  const gn = LVS.indexOf(LV) + 1, G = gn > 3 ? D.g2 : D.g;
   fjList(LV).forEach(f => { if (f.fix !== '—') { const w = f.w.slice(), bad = f.bad.map(i => w[i]).join(' ').replace(/[.,!?]+$/, ''), tail = (w[f.bad[f.bad.length - 1]].match(/[.,!?]+$/) || [''])[0]; w.splice(f.bad[0], f.bad.length, '___' + tail); add({ id: f.id, kind: 'mc', type: 'fehler', skill: 'grammatik', topic: 'satzbau', lv: LV, q: esc(w.join(' ')), o: [f.fix, bad], a: 0, ans: f.fix, exl: f.why, say: w.join(' ').replace('___', f.fix) }) } });
   G['pr' + gn].forEach((p, i) => { const o = p[1].split(' / '); add({ id: 'pr' + gn + '-' + i, kind: 'mc', type: 'gramm', skill: 'grammatik', topic: 'praepositionen', lv: LV, q: esc(p[0]), o, a: 0, ans: o[0], exl: [p[2], p[3]], say: p[0].replace('___', o[0]) }) });
   G['nb' + gn].forEach((p, i) => add({ id: 'nb' + gn + '-' + i, kind: 'ord', type: 'satz', skill: 'satzbau', topic: gn > 1 ? 'nebensatz' : 'satzbau', lv: LV, q: 'Bau den Satz:', words: p[0].replace(/[.!?]$/, '').split(' '), a: p[0], ans: p[0], mean: [p[1], p[2]], ex: '', say: p[0] }));
   /* teks Lesen & Hören */
   for (const kind of ['lesen', 'hoeren']) textsOf(kind, LV).forEach(t => t.qs.forEach((q, i) => add({ id: t.id + '-' + i, kind: q.k === 'rf' ? 'rf' : 'mc', type: kind, skill: kind, topic: kind, lv: LV, ...(kind === 'lesen' ? { text: t.x } : { script: t.s, cast: t.cast }), ttl: t.t, q: esc(q.q), o: q.o, a: q.a, ans: q.k === 'rf' ? (q.a ? 'Richtig' : 'Falsch') : q.o[q.a], ev: q.ev })));
 }
-const textsOf = (kind, lv) => lv === 'A1' ? (D.ta1 ? D.ta1[kind] : []) : D.ta2 ? D.ta2[kind].filter(t => t.lv === lv) : [];
+const textsOf = (kind, lv) => lv === 'A1' ? (D.ta1 ? D.ta1[kind] : []) : ((lv[0] === 'C' || lv === 'B2' ? D.ta3 : D.ta2) || { [kind]: [] })[kind].filter(t => t.lv === lv);
 /* isi materi dalam bahasa menu. A1: data-m1 + data-tr + hilfe-en; A2/B1: l.tr. Menu lain memakai English. */
 function LT(l) {
   const k = CFG.lang === 'id' ? 'id' : 'en'; if (l.tr) return l.tr[k];
@@ -106,7 +106,7 @@ function exOf(q) {
   return q.ex || ''
 }
 /* daftar Fehlerjagd per level: {id, w:[kata], bad:[indeks], fix, why:[id,en]} */
-function fjList(lv) { if (lv === 'A1') return FJ.map((f, i) => ({ id: 'fj' + i, w: f[0], bad: [].concat(f[1]), fix: f[2], why: D.g.fj1[i] })); const k = lv === 'A2' ? 'fj2' : 'fj3'; return D.g[k].map((r, i) => ({ id: k + '-' + i, w: r[0].split(' '), bad: r[1].split(',').map(Number), fix: r[2], why: [r[3], r[4]] })) }
+function fjList(lv) { if (lv === 'A1') return FJ.map((f, i) => ({ id: 'fj' + i, w: f[0], bad: [].concat(f[1]), fix: f[2], why: D.g.fj1[i] })); const n = LVS.indexOf(lv) + 1, k = 'fj' + n; return (n > 3 ? D.g2 : D.g)[k].map((r, i) => ({ id: k + '-' + i, w: r[0].split(' '), bad: r[1].split(',').map(Number), fix: r[2], why: [r[3], r[4]] })) }
 /* soal salah dari permainan ejaan dan cerita: bangun ulang supaya tetap bisa diulang; id yang tidak dikenal dibuang */
 function gameQs() { const W = LVS.flatMap(l => words(l)); Object.keys(ST.wrong).forEach(id => { if (BYID[id]) return; const x = id.startsWith('bs:') && W.find(w => w.w === id.slice(3)); if (x) BYID[id] = bsQ(x); else if (LVS.every(lvReady)) delete ST.wrong[id] }) }
 const bsQ = x => ({ id: 'bs:' + x.w, kind: 'ty', type: 'buchst', skill: 'hoeren', topic: x.th, lv: x.lv, q: 'Welches Wort wird buchstabiert?', a: [x.w], ans: x.w, ex: `${esc(x.w)}: ${esc(spell(x.w))}`, say: spell(x.w), auto: 1, wx: x });

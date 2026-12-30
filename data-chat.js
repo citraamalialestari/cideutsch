@@ -308,4 +308,71 @@ t|Bagi tugas: Ich kümmere mich um …, und du …|Share the tasks: Ich kümmere
 @e
 f|Perfekt, so machen wir es! Ich packe schon mal Nüsse ein.|Sip, begitu saja! Aku mulai mengemas kacang.|Perfect, let's do that! I'll start packing nuts.
 e|Rencana perjalanan selesai, persis seperti Sprechen Teil 1.|Trip planned, just like Sprechen part 1.
+#c13|B2|Die Reklamation|Mengajukan keluhan|Making a complaint|brief|Perjuangkan hakmu dengan sopan tapi tegas.|Stand up for your rights politely but firmly.
+@a
+f|Guten Tag, Kundendienst Eichenmarkt, mein Name ist Fritzi. Was kann ich für Sie tun?|Selamat siang, layanan pelanggan Eichenmarkt, saya Fritzi. Ada yang bisa dibantu?|Hello, Eichenmarkt customer service, this is Fritzi. What can I do for you?
+c|Ich habe eine Lampe bestellt, die beschädigt angekommen ist.|b|1|Relativsatz: kata kerja di akhir.|Relative clause: verb at the end.
+c|Ihre Lampe ist Müll! Ich will mein Geld!|a|0|Terlalu kasar. Jelaskan masalahnya secara objektif.|Too rude. Describe the problem factually.
+c|Ich hätte eine Reklamation: Die gelieferte Lampe funktioniert nicht.|b|1|die gelieferte Lampe: Partizip II sebagai kata sifat.|die gelieferte Lampe: Partizip II as an adjective.
+@b
+f|Das tut mir leid. Hätten Sie vielleicht ein Foto von dem Schaden?|Maaf sekali. Apakah Anda punya foto kerusakannya?|I'm sorry. Would you have a photo of the damage?
+c|Ja, ich könnte es Ihnen sofort per E-Mail schicken.|d|1|es Ihnen: kata ganti Akkusativ sebelum Dativ.|es Ihnen: accusative pronoun before dative.
+c|Ja, ich könnte Ihnen es sofort schicken.|b|0|Dua kata ganti: Akkusativ dulu → es Ihnen.|Two pronouns: accusative first → es Ihnen.
+@d
+f|Danke. Leider ist dieses Modell zurzeit nicht lieferbar. Es dürfte etwa sechs Wochen dauern.|Terima kasih. Sayangnya model ini sedang kosong. Mungkin perlu sekitar enam minggu.|Thank you. Unfortunately this model is out of stock. It will probably take about six weeks.
+c|So lange kann ich leider nicht warten. Wäre eine Rückerstattung möglich?|g|1|Wäre … möglich? = permintaan yang sangat sopan.|Wäre … möglich? = a very polite request.
+c|In dem Fall würde ich gern vom Kauf zurücktreten.|g|1|vom Kauf zurücktreten = membatalkan pembelian.|vom Kauf zurücktreten = to withdraw from the purchase.
+@g
+f|Das lässt sich machen. Sie müssten die Lampe allerdings zurückschicken. Wer sollte Ihrer Meinung nach die Kosten tragen?|Bisa diatur. Tapi lampunya harus dikirim kembali. Menurut Anda, siapa yang sebaiknya menanggung biayanya?|That can be arranged. But you would have to send the lamp back. Who do you think should pay for that?
+t|Jawab dengan alasan: … , da … / weil …|Answer with a reason: … , da … / weil …|(^¦[ ,])(da¦weil¦denn) |Ich denke, dass Sie die Kosten übernehmen sollten, da die Lampe schon kaputt war.|e|Alasan dengan da/weil membuat permintaanmu meyakinkan.|A reason with da/weil makes your request convincing.
+@e
+f|Da haben Sie völlig recht. Ich schicke Ihnen einen Rücksendeschein. Vielen Dank für Ihre Geduld!|Anda benar sekali. Saya kirim label pengembalian. Terima kasih atas kesabarannya!|You're absolutely right. I'll send you a returns label. Thank you for your patience!
+e|Keluhan berhasil: sopan, jelas, dan beralasan.|Complaint solved: polite, clear and well reasoned.
+#c14|B2|Homeoffice-Diskussion|Diskusi kerja dari rumah|Discussing home working|denken|Diskusikan seperti di Sprechen Teil 2 ujian B2.|Discuss as in part 2 of the B2 speaking exam.
+@a
+f|Ich finde, alle sollten nur noch zu Hause arbeiten. Man spart Zeit und Geld! Was meinst du?|Menurutku semua orang sebaiknya kerja dari rumah saja. Hemat waktu dan uang! Menurutmu?|I think everyone should only work from home. You save time and money! What do you think?
+c|Das mag sein, aber der Austausch mit den Kollegen kommt dabei zu kurz.|b|1|Das mag sein, aber … = mengakui lalu membantah.|Das mag sein, aber … = conceding, then objecting.
+c|Zwar spart man Zeit, aber nicht jeder hat zu Hause genug Platz.|b|1|zwar …, aber … = memang …, tetapi …|zwar …, aber … = admittedly …, but …
+c|Zwar man spart Zeit, aber nicht jeder hat Platz.|a|0|Setelah zwar di posisi 1: kata kerja → Zwar spart man …|After zwar in position 1 comes the verb → Zwar spart man …
+@b
+f|Hm. Aber mit Videokonferenzen kann man sich doch jederzeit sehen!|Hm. Tapi dengan konferensi video kita bisa bertemu kapan saja!|Hm. But with video calls you can see each other any time!
+c|Je mehr Videokonferenzen man hat, desto müder wird man.|d|1|je + Komparativ …, desto + Komparativ + kata kerja.|je + comparative …, desto + comparative + verb.
+c|Videokonferenzen ersetzen das persönliche Gespräch nur teilweise.|d|1|teilweise = sebagian; pernyataan yang hati-hati.|teilweise = partly; a careful statement.
+@d
+f|Da ist etwas dran. Hast du einen Kompromissvorschlag?|Ada benarnya. Kamu punya usulan kompromi?|There's something in that. Do you have a compromise to suggest?
+t|Usulkan kompromi: Wie wäre es, wenn … / Man könnte …|Suggest a compromise: Wie wäre es, wenn … / Man könnte …|w(ä¦ae)re¦k(ö¦oe)nnte¦vorschlag¦sollte|Man könnte zwei Tage zu Hause und drei Tage im Büro arbeiten.|e|könnte/wäre = usulan yang sopan.|könnte/wäre = a polite suggestion.
+@e
+f|Darauf können wir uns einigen! Ich bringe an den Bürotagen Nusskuchen mit.|Kita bisa sepakat soal itu! Di hari kantor aku bawa kue kacang.|We can agree on that! I'll bring nut cake on office days.
+e|Kamu berdiskusi, membantah dengan sopan, dan mencapai kompromi.|You discussed, objected politely and reached a compromise.
+#c15|C1|Das Fachgespräch|Percakapan ilmiah|The academic conversation|lesen|Pertahankan tesismu di depan Profesor Fritzi.|Defend your thesis in front of Professor Fritzi.
+@a
+f|Ihre Arbeit über Stadtlärm habe ich mit Interesse gelesen. Könnten Sie die zentrale These kurz umreißen?|Saya membaca karya Anda tentang kebisingan kota dengan penuh minat. Bisa jelaskan tesis utamanya secara singkat?|I read your paper on urban noise with interest. Could you briefly outline the central thesis?
+c|Im Kern geht es darum, dass Lärm weniger ein technisches als ein soziales Problem ist.|b|1|weniger … als … = bukan terutama …, melainkan …|weniger … als … = not so much … as …
+c|Also, Lärm ist halt voll nervig, oder?|a|0|Nadanya terlalu santai untuk percakapan ilmiah.|The register is too casual for an academic conversation.
+@b
+f|Gewagt. Ihre Erhebung umfasst allerdings nur achtzig Personen. Lässt sich daraus überhaupt etwas ableiten?|Berani. Tapi survei Anda hanya melibatkan delapan puluh orang. Apa bisa disimpulkan sesuatu dari situ?|Bold. But your survey only covers eighty people. Can anything be concluded from that?
+c|Der Einwand ist berechtigt. Gleichwohl zeigen sich deutliche Tendenzen.|d|1|Mengakui keberatan, lalu gleichwohl + kata kerja.|Conceding the objection, then gleichwohl + verb.
+c|So klein die Stichprobe auch ist, die Ergebnisse stimmen mit früheren Studien überein.|d|1|so + kata sifat … auch = sekecil apa pun.|so + adjective … auch = however small.
+c|Gleichwohl die Stichprobe klein ist, zeigt sie viel.|b|0|gleichwohl adalah kata keterangan. Untuk anak kalimat: wenngleich/obwohl.|gleichwohl is an adverb. For a clause use wenngleich/obwohl.
+@d
+f|Einverstanden. Welche noch zu klärenden Fragen sehen Sie?|Baik. Pertanyaan apa lagi yang menurut Anda masih harus dijawab?|Agreed. Which questions do you think still need to be clarified?
+t|Mulai dengan: Offen bleibt, ob … / Zu klären wäre noch, …|Begin with: Offen bleibt, ob … / Zu klären wäre noch, …|(ob¦wie¦inwiefern¦inwieweit¦warum¦welche[rns]?) |Offen bleibt, inwieweit die Ergebnisse auf kleinere Städte übertragbar sind.|e|Pertanyaan tidak langsung: kata kerja di akhir.|Indirect question: verb at the end.
+@e
+f|Eine überaus lohnende Frage. Ich gratuliere Ihnen, das war überzeugend!|Pertanyaan yang sangat layak diteliti. Selamat, tadi itu meyakinkan!|A most worthwhile question. Congratulations, that was convincing!
+e|Kamu mempertahankan tesis dengan gaya akademis.|You defended a thesis in an academic register.
+#c16|C1|Zwischen den Zeilen|Yang tersirat|Between the lines|hallo|Pahami partikel dan maksud tersembunyi Fritzi.|Understand particles and what Fritzi really means.
+@a
+f|Na, du hast ja heute wieder richtig früh angefangen …|Wah, hari ini kamu mulainya pagi sekali ya …|Well, you've certainly made an early start again today …
+c|Schon gut, ich weiß, dass es fast Mittag ist.|b|1|Kamu menangkap ironinya: ja + wieder = sindiran.|You caught the irony: ja + wieder = teasing.
+c|Danke, ich bin wirklich sehr früh aufgestanden!|a|0|Fritzi menyindir. Maksudnya justru kebalikannya.|Fritzi is being ironic and means the opposite.
+@b
+f|War doch nur Spaß! Sag mal, das mit dem Vortrag morgen wird schon klappen, oder?|Cuma bercanda kok! Eh, presentasi besok pasti lancar, kan?|I was only joking! So, the talk tomorrow will be fine, won't it?
+c|Ehrlich gesagt bin ich mir da nicht so sicher.|d|1|ehrlich gesagt + kata kerja; sich sicher sein.|ehrlich gesagt + verb; sich sicher sein.
+c|Es wird wohl gut gehen, auch wenn ich schlecht geschlafen habe.|d|1|wohl = dugaan.|wohl = an assumption.
+@d
+f|Du wirst es eben so machen wie immer: erst Panik, dann großartig.|Ya nanti juga seperti biasa: panik dulu, lalu hebat.|You'll just do it as always: panic first, then brilliant.
+t|Balas dengan partikel (ja, doch, eben, halt, wohl, schon)|Reply using a particle (ja, doch, eben, halt, wohl, schon)|(^¦ )(ja¦doch¦eben¦halt¦wohl¦schon)([ ,.!?]¦$)|Du kennst mich halt zu gut!|e|Partikel di tengah kalimat membuat nadanya alami.|A particle in the middle makes it sound natural.
+@e
+f|Eben! Und jetzt trinken wir erst mal einen Kakao.|Nah, itu dia! Sekarang kita minum cokelat dulu.|Exactly! And now let's have some cocoa first.
+e|Kamu memahami nada, ironi, dan partikel.|You understood tone, irony and particles.
 `);

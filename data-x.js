@@ -355,6 +355,48 @@ Erste Lektion|Materi pertama|First lesson
 10 Lektionen|10 materi|10 lessons
 A1 Grammatik|Tata bahasa A1|A1 grammar
 A2 Grammatik|Tata bahasa A2|A2 grammar
+Lesen Sie die vier Beiträge. Auf wen trifft die Aussage zu? Die Personen können mehrmals gewählt werden.|Baca keempat tulisan. Pernyataan ini cocok untuk siapa? Satu orang bisa dipilih beberapa kali.|Read the four posts. Who does the statement apply to? People can be chosen more than once.
+Welche Sätze passen in die Lücken? Zwei Sätze passen nicht.|Kalimat mana yang cocok untuk tiap celah? Dua kalimat tidak terpakai.|Which sentences fit the gaps? Two sentences don't fit.
+Lesen Sie den Artikel. Wählen Sie a, b oder c.|Baca artikelnya. Pilih a, b, atau c.|Read the article. Choose a, b or c.
+Welche Äußerung passt zu welcher Überschrift? Eine Äußerung passt nicht.|Pendapat mana cocok dengan judul mana? Satu pendapat tidak terpakai.|Which statement matches which heading? One statement doesn't fit.
+Lesen Sie die Bestimmungen. Welche Überschrift passt?|Baca peraturannya. Judul mana yang cocok?|Read the rules. Which heading fits?
+Sie hören fünf Gespräche und Äußerungen einmal. Zu jedem Text gibt es zwei Aufgaben.|Kamu mendengar lima percakapan dan pesan, masing-masing sekali. Tiap teks punya dua soal.|You hear five conversations and messages once. There are two items for each.
+Sie hören ein Interview zweimal. Wählen Sie a, b oder c.|Kamu mendengar wawancara dua kali. Pilih a, b, atau c.|You hear an interview twice. Choose a, b or c.
+Sie hören eine Diskussion einmal. Wer sagt was?|Kamu mendengar diskusi sekali. Siapa mengatakan apa?|You hear a discussion once. Who says what?
+Sie hören einen Vortrag zweimal. Wählen Sie a, b oder c.|Kamu mendengar ceramah dua kali. Pilih a, b, atau c.|You hear a talk twice. Choose a, b or c.
+Schreiben Sie einen Forumsbeitrag (circa 150 Wörter).|Tulis kiriman forum (sekitar 150 kata).|Write a forum post (about 150 words).
+Schreiben Sie eine formelle Nachricht (circa 100 Wörter).|Tulis pesan resmi (sekitar 100 kata).|Write a formal message (about 100 words).
+Schreiben Sie einen Forumsbeitrag (circa 230 Wörter).|Tulis kiriman forum (sekitar 230 kata).|Write a forum post (about 230 words).
+Schreiben Sie eine formelle E-Mail (circa 120 Wörter).|Tulis email resmi (sekitar 120 kata).|Write a formal e-mail (about 120 words).
+Halten Sie einen Vortrag.|Sampaikan presentasi.|Give a talk.
+Führen Sie eine Diskussion.|Lakukan diskusi.|Have a discussion.
+Einen Vortrag halten|Menyampaikan presentasi|Giving a talk
+Diskutieren|Berdiskusi|Discussing
+Welches Wort passt in die Lücke? Wählen Sie a, b, c oder d.|Kata mana yang cocok untuk celah itu? Pilih a, b, c, atau d.|Which word fits the gap? Choose a, b, c or d.
+Auf welchen Text trifft die Aussage zu? Zwei Aussagen passen zu keinem Text: X.|Pernyataan ini cocok dengan teks mana? Dua pernyataan tidak cocok dengan teks mana pun: X.|Which text does the statement apply to? Two statements match no text: X.
+Sie hören einen Podcast einmal. Was passt?|Kamu mendengar podcast sekali. Mana yang cocok?|You hear a podcast once. What matches?
+Sie hören ein Interview zweimal. Stimmt die Aussage, stimmt sie nicht oder wird dazu nichts gesagt?|Kamu mendengar wawancara dua kali. Apakah pernyataannya benar, tidak benar, atau tidak disebutkan?|You hear an interview twice. Is the statement true, false or not mentioned?
+Sie hören ein Gespräch in vier Abschnitten, jeden Abschnitt einmal. Wählen Sie a, b oder c.|Kamu mendengar percakapan dalam empat bagian, tiap bagian sekali. Pilih a, b, atau c.|You hear a conversation in four sections, each once. Choose a, b or c.
+Gespräche|Percakapan|Dialogues
+Lange Sätze|Kalimat panjang|Long sentences
+7 Gespräche|7 percakapan|7 dialogues
+B2 Grammatik|Tata bahasa B2|B2 grammar
+C1 Grammatik|Tata bahasa C1|C1 grammar
+Fritzis Weg nach Wien|Perjalanan Fritzi ke Wina|Fritzi's way to Vienna
+Realität|Kenyataan|Reality
+Irreal|Pengandaian|Unreal
+Passiv|Kalimat pasif|Passive
+Ersatzform|Bentuk pengganti|Alternative form
+Passivisch|Bermakna pasif|Passive meaning
+Nomen|Kata benda|Noun
+Adjektiv|Kata sifat|Adjective
+Direkt|Langsung|Direct
+Indirekt|Tidak langsung|Reported
+Funktion|Fungsi|Function
+Der Nachtzug nach Wien|Kereta malam ke Wina|The night train to Vienna
+Eine unerwartete Begegnung|Pertemuan tak terduga|An unexpected encounter
+Die Uhr am Graben|Jam di jalan Graben|The clock on the Graben
+Was bleibt, wenn man weiterreist|Yang tertinggal saat kita melanjutkan perjalanan|What remains when you travel on
 B1 Grammatik|Tata bahasa B1|B1 grammar
 Gute Aussprache|Pengucapan bagus|Good pronunciation
 Erstes Spiel|Permainan pertama|First game
